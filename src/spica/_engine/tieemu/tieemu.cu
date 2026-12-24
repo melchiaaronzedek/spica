@@ -66,7 +66,7 @@ __device__ __forceinline__ void emu_chains(const float* const (&xr)[N], const bo
         const float4* q4 = reinterpret_cast<const float4*>(g_ctx.q);
         const int n4 = d >> 2;
         int i = 0;
-        for (i + U <= n4; i += U) {
+        for (; i + U <= n4; i += U) {
             float4 xv[N][U];
 #pragma unroll
             for (int j = 0; j < N; ++j) {
@@ -88,7 +88,7 @@ __device__ __forceinline__ void emu_chains(const float* const (&xr)[N], const bo
                 }
             }
         }
-        for (i < n4; ++i) {
+        for (; i < n4; ++i) {
             const float4 qq = q4[i];
 #pragma unroll
             for (int j = 0; j < N; ++j) {
@@ -132,7 +132,7 @@ __device__ __forceinline__ void emu_chains_h(const __half* const (&xr)[N], const
     const float4* q4 = reinterpret_cast<const float4*>(g_ctx.q);
     const int n8 = g_ctx.d >> 3;
     int i = 0;
-    for (i + U <= n8; i += U) {
+    for (; i + U <= n8; i += U) {
         uint4 xv[N][U];
 #pragma unroll
         for (int j = 0; j < N; ++j) {
@@ -150,7 +150,7 @@ __device__ __forceinline__ void emu_chains_h(const __half* const (&xr)[N], const
             }
         }
     }
-    for (i < n8; ++i) {
+    for (; i < n8; ++i) {
         const float4 qa = q4[2 * i], qb = q4[2 * i + 1];
 #pragma unroll
         for (int j = 0; j < N; ++j) {
@@ -510,7 +510,7 @@ __global__ void tieBlockSelectPair(
     // Whole warps must participate in the selection
     idx_t limit = utils::roundDown(ncols, (idx_t)kWarpSize);
 
-    for (i < limit; i += ThreadsPerBlock) {
+    for (; i < limit; i += ThreadsPerBlock) {
         heap.add(*inKStart, *inVStart);
         inKStart += ThreadsPerBlock;
         inVStart += ThreadsPerBlock;

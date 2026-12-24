@@ -342,7 +342,7 @@ __global__ void tieBlockSelectPairMin(
     const idx_t* inVStart = inV + row * ldIn + i;
     idx_t limit = utils::roundDown(ncols, (idx_t)kWarpSize);
 
-    for (i < limit; i += ThreadsPerBlock) {
+    for (; i < limit; i += ThreadsPerBlock) {
         heap.add(*inKStart, *inVStart);
         inKStart += ThreadsPerBlock;
         inVStart += ThreadsPerBlock;
