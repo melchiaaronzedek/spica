@@ -546,7 +546,7 @@ class GraphCanonIP:
         torch.cuda.current_stream(dev).wait_stream(s)
         torch.cuda.synchronize(dev)
         g = torch.cuda.CUDAGraph()
-        with torch.cuda.graph(g):
+        with torch.cuda.graph(g, stream=torch.cuda.Stream(device=dev)):
             self._pipeline()
         torch.cuda.synchronize(dev)
         self.graph = g

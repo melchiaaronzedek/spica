@@ -57,3 +57,17 @@ def test_more_neighbours_than_vectors():
     ix = spica.Index(32); ix.add(x)
     D, I = ix.search(q, 60)
     assert D.shape == (4, 60) and (I[:, 50:] == -1).all() and (I[:, :50] >= 0).all()
+
+
+@pytest.mark.skipif(torch.cuda.device_count() < 2, reason="needs two GPUs")
+@pytest.mark.parametrize("metric", ["ip", "l2"])
+def test_two_gpus_new_queries(metric):
+    """2M vectors, so that both GPUs run recorded graphs, and new queries at each call"""
+    rng = np.random.default_rng(3)
+    x = rng.integers(0, 256, (2_000_000, 128)).astype(np.float32) if metric == "l2" else rng.standard_normal((2_000_000, 96), dtype=np.float32)
+    one, two = spica.Index(x.shape[1], metric), spica.Index(x.shape[1], metric, gpus=[0, 1]); one.add(x); two.add(x)
+    for k in (1, 10, 100):
+        for _ in range(4):
+            q = x[rng.integers(0, len(x), 512)] + (0 if metric == "l2" else 0.5 * rng.standard_normal((512, x.shape[1]), dtype=np.float32))
+            (d1, i1), (d2, i2) = one.search(q, k), two.search(q, k)
+            assert d1.tobytes() == d2.tobytes() and i1.tobytes() == i2.tobytes()

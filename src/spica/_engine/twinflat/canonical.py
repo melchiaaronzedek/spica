@@ -500,7 +500,7 @@ class CanonicalIP:
                 try:
                     z = torch.zeros(1, device=sh.dev)
                     g0 = torch.cuda.CUDAGraph()
-                    with torch.cuda.graph(g0):
+                    with torch.cuda.graph(g0, stream=torch.cuda.Stream(device=sh.dev)):
                         z.add_(1)
                     torch.cuda.synchronize(sh.dev)
                     self._g0 = (g0, z)
