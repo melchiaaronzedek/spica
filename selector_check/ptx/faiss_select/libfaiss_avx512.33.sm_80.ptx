@@ -1,0 +1,1604 @@
+
+
+
+
+
+
+
+
+.version 7.4
+.target sm_80
+.address_size 64
+
+
+
+
+
+
+
+
+
+
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust6system6detail10sequential3seqE[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust6system3cpp3parE[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust8cuda_cub3parE[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_1E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_2E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_3E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_4E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_5E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_6E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_7E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_8E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders2_9E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust12placeholders3_10E[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust3seqE[1];
+.global .align 1 .b8 _ZN86_INTERNAL_64_tmpxft_00002028_00000000_21_BlockSelectFloat1_compute_86_cpp1_ii_32c1bafc6thrust6deviceE[1];
+
+.visible .entry _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i(
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0[40],
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1[40],
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2[40],
+.param .f32 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_3,
+.param .u64 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_4,
+.param .u32 _ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_5
+)
+{
+.reg .pred %p<53>;
+.reg .f32 %f<73>;
+.reg .b32 %r<99>;
+.reg .b64 %rd<177>;
+
+	.shared .align 4 .b8 _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK[16];
+
+	.shared .align 8 .b8 _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV[32];
+
+ld.param.f32 %f66, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_3];
+ld.param.u64 %rd164, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_4];
+ld.param.u32 %r23, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_5];
+ld.param.u64 %rd86, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2+8];
+ld.param.u64 %rd85, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2];
+ld.param.u64 %rd81, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1+8];
+ld.param.u64 %rd80, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1];
+ld.param.u64 %rd91, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0];
+cvta.to.global.u64 %rd92, %rd91;
+cvta.to.global.u64 %rd1, %rd80;
+cvta.to.global.u64 %rd2, %rd85;
+mov.u32 %r24, %ctaid.x;
+cvt.u64.u32 %rd3, %r24;
+mov.u32 %r95, %tid.x;
+cvt.u64.u32 %rd165, %r95;
+ld.param.u64 %rd6, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0+32];
+ld.param.u64 %rd93, [_ZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0+8];
+mul.lo.s64 %rd94, %rd93, %rd3;
+add.s64 %rd95, %rd94, %rd165;
+shl.b64 %rd96, %rd95, 2;
+add.s64 %rd166, %rd92, %rd96;
+shr.s64 %rd97, %rd6, 63;
+shr.u64 %rd98, %rd97, 59;
+add.s64 %rd99, %rd6, %rd98;
+and.b64 %rd7, %rd99, -32;
+setp.le.s64 %p1, %rd7, %rd165;
+@%p1 bra $L__BB0_6;
+
+not.b64 %rd102, %rd165;
+add.s64 %rd8, %rd7, %rd102;
+shr.u64 %rd103, %rd8, 7;
+add.s64 %rd104, %rd103, 1;
+and.b64 %rd9, %rd104, 3;
+setp.eq.s64 %p2, %rd9, 0;
+@%p2 bra $L__BB0_4;
+
+neg.s64 %rd151, %rd9;
+
+$L__BB0_3:
+.pragma "nounroll";
+ld.global.f32 %f41, [%rd166];
+setp.leu.f32 %p3, %f41, %f66;
+selp.f32 %f66, %f66, %f41, %p3;
+selp.b64 %rd164, %rd164, %rd165, %p3;
+add.s64 %rd165, %rd165, 128;
+add.s64 %rd166, %rd166, 512;
+add.s64 %rd151, %rd151, 1;
+setp.ne.s64 %p4, %rd151, 0;
+@%p4 bra $L__BB0_3;
+
+$L__BB0_4:
+setp.lt.u64 %p5, %rd8, 384;
+@%p5 bra $L__BB0_6;
+
+$L__BB0_5:
+ld.global.f32 %f42, [%rd166];
+setp.leu.f32 %p6, %f42, %f66;
+selp.f32 %f43, %f66, %f42, %p6;
+selp.b64 %rd107, %rd164, %rd165, %p6;
+ld.global.f32 %f44, [%rd166+512];
+setp.leu.f32 %p7, %f44, %f43;
+selp.f32 %f45, %f43, %f44, %p7;
+add.s64 %rd108, %rd165, 128;
+selp.b64 %rd109, %rd107, %rd108, %p7;
+ld.global.f32 %f46, [%rd166+1024];
+setp.leu.f32 %p8, %f46, %f45;
+selp.f32 %f47, %f45, %f46, %p8;
+add.s64 %rd110, %rd165, 256;
+selp.b64 %rd111, %rd109, %rd110, %p8;
+ld.global.f32 %f48, [%rd166+1536];
+setp.leu.f32 %p9, %f48, %f47;
+selp.f32 %f66, %f47, %f48, %p9;
+add.s64 %rd112, %rd165, 384;
+selp.b64 %rd164, %rd111, %rd112, %p9;
+add.s64 %rd166, %rd166, 2048;
+add.s64 %rd165, %rd165, 512;
+setp.lt.s64 %p10, %rd165, %rd7;
+@%p10 bra $L__BB0_5;
+
+$L__BB0_6:
+setp.ge.s64 %p11, %rd165, %rd6;
+@%p11 bra $L__BB0_8;
+
+ld.global.f32 %f49, [%rd166];
+setp.leu.f32 %p12, %f49, %f66;
+selp.f32 %f66, %f66, %f49, %p12;
+selp.b64 %rd164, %rd164, %rd165, %p12;
+
+$L__BB0_8:
+mov.b32 %r29, %f66;
+mov.u32 %r30, 31;
+mov.u32 %r31, 16;
+mov.u32 %r32, -1;
+shfl.sync.bfly.b32 %r33|%p13, %r29, %r31, %r30, %r32;
+mov.b32 %f12, %r33;
+
+	mov.b64 {%r25,%r26}, %rd164;
+
+	shfl.sync.bfly.b32 %r28|%p14, %r26, %r31, %r30, %r32;
+shfl.sync.bfly.b32 %r27|%p15, %r25, %r31, %r30, %r32;
+
+	mov.b64 %rd114, {%r27,%r28};
+
+	setp.gt.f32 %p16, %f66, %f12;
+mov.f32 %f68, %f66;
+mov.u64 %rd168, %rd164;
+@%p16 bra $L__BB0_11;
+
+setp.neu.f32 %p17, %f66, %f12;
+mov.f32 %f68, %f12;
+mov.u64 %rd168, %rd114;
+@%p17 bra $L__BB0_11;
+
+setp.gt.s64 %p18, %rd164, %rd114;
+selp.b64 %rd168, %rd164, %rd114, %p18;
+selp.f32 %f68, %f66, %f12, %p18;
+
+$L__BB0_11:
+mov.b32 %r38, %f68;
+mov.u32 %r40, 8;
+shfl.sync.bfly.b32 %r42|%p19, %r38, %r40, %r30, %r32;
+mov.b32 %f18, %r42;
+
+	mov.b64 {%r34,%r35}, %rd168;
+
+	shfl.sync.bfly.b32 %r37|%p20, %r35, %r40, %r30, %r32;
+shfl.sync.bfly.b32 %r36|%p21, %r34, %r40, %r30, %r32;
+
+	mov.b64 %rd116, {%r36,%r37};
+
+	setp.gt.f32 %p22, %f68, %f18;
+mov.f32 %f69, %f68;
+mov.u64 %rd169, %rd168;
+@%p22 bra $L__BB0_14;
+
+setp.neu.f32 %p23, %f68, %f18;
+mov.f32 %f69, %f18;
+mov.u64 %rd169, %rd116;
+@%p23 bra $L__BB0_14;
+
+setp.gt.s64 %p24, %rd168, %rd116;
+selp.b64 %rd169, %rd168, %rd116, %p24;
+selp.f32 %f69, %f68, %f18, %p24;
+
+$L__BB0_14:
+mov.b32 %r47, %f69;
+mov.u32 %r49, 4;
+shfl.sync.bfly.b32 %r51|%p25, %r47, %r49, %r30, %r32;
+mov.b32 %f24, %r51;
+
+	mov.b64 {%r43,%r44}, %rd169;
+
+	shfl.sync.bfly.b32 %r46|%p26, %r44, %r49, %r30, %r32;
+shfl.sync.bfly.b32 %r45|%p27, %r43, %r49, %r30, %r32;
+
+	mov.b64 %rd118, {%r45,%r46};
+
+	setp.gt.f32 %p28, %f69, %f24;
+mov.f32 %f70, %f69;
+mov.u64 %rd170, %rd169;
+@%p28 bra $L__BB0_17;
+
+setp.neu.f32 %p29, %f69, %f24;
+mov.f32 %f70, %f24;
+mov.u64 %rd170, %rd118;
+@%p29 bra $L__BB0_17;
+
+setp.gt.s64 %p30, %rd169, %rd118;
+selp.b64 %rd170, %rd169, %rd118, %p30;
+selp.f32 %f70, %f69, %f24, %p30;
+
+$L__BB0_17:
+mov.b32 %r56, %f70;
+mov.u32 %r58, 2;
+shfl.sync.bfly.b32 %r60|%p31, %r56, %r58, %r30, %r32;
+mov.b32 %f30, %r60;
+
+	mov.b64 {%r52,%r53}, %rd170;
+
+	shfl.sync.bfly.b32 %r55|%p32, %r53, %r58, %r30, %r32;
+shfl.sync.bfly.b32 %r54|%p33, %r52, %r58, %r30, %r32;
+
+	mov.b64 %rd120, {%r54,%r55};
+
+	setp.gt.f32 %p34, %f70, %f30;
+mov.f32 %f71, %f70;
+mov.u64 %rd171, %rd170;
+@%p34 bra $L__BB0_20;
+
+setp.neu.f32 %p35, %f70, %f30;
+mov.f32 %f71, %f30;
+mov.u64 %rd171, %rd120;
+@%p35 bra $L__BB0_20;
+
+setp.gt.s64 %p36, %rd170, %rd120;
+selp.b64 %rd171, %rd170, %rd120, %p36;
+selp.f32 %f71, %f70, %f30, %p36;
+
+$L__BB0_20:
+mov.b32 %r65, %f71;
+mov.u32 %r67, 1;
+shfl.sync.bfly.b32 %r69|%p37, %r65, %r67, %r30, %r32;
+mov.b32 %f36, %r69;
+
+	mov.b64 {%r61,%r62}, %rd171;
+
+	shfl.sync.bfly.b32 %r64|%p38, %r62, %r67, %r30, %r32;
+shfl.sync.bfly.b32 %r63|%p39, %r61, %r67, %r30, %r32;
+
+	mov.b64 %rd122, {%r63,%r64};
+
+	setp.gt.f32 %p40, %f71, %f36;
+mov.f32 %f72, %f71;
+mov.u64 %rd172, %rd171;
+@%p40 bra $L__BB0_23;
+
+setp.neu.f32 %p41, %f71, %f36;
+mov.f32 %f72, %f36;
+mov.u64 %rd172, %rd122;
+@%p41 bra $L__BB0_23;
+
+setp.gt.s64 %p42, %rd171, %rd122;
+selp.b64 %rd172, %rd171, %rd122, %p42;
+selp.f32 %f72, %f71, %f36, %p42;
+
+$L__BB0_23:
+
+	mov.u32 %r70, %laneid;
+
+	setp.ne.s32 %p43, %r70, 0;
+@%p43 bra $L__BB0_25;
+
+shr.u32 %r71, %r95, 5;
+shl.b32 %r72, %r71, 2;
+mov.u32 %r73, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r74, %r73, %r72;
+st.shared.f32 [%r74], %f72;
+shl.b32 %r75, %r71, 3;
+mov.u32 %r76, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r77, %r76, %r75;
+st.shared.u64 [%r77], %rd172;
+
+$L__BB0_25:
+bar.sync 0;
+setp.ne.s32 %p44, %r95, 0;
+@%p44 bra $L__BB0_27;
+
+ld.shared.f32 %f50, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK];
+ld.shared.f32 %f51, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+4];
+setp.leu.f32 %p45, %f51, %f50;
+selp.f32 %f52, %f50, %f51, %p45;
+ld.shared.u64 %rd123, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+8];
+ld.shared.u64 %rd124, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV];
+selp.b64 %rd125, %rd124, %rd123, %p45;
+ld.shared.f32 %f53, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+8];
+setp.leu.f32 %p46, %f53, %f52;
+selp.f32 %f54, %f52, %f53, %p46;
+ld.shared.u64 %rd126, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+16];
+selp.b64 %rd127, %rd125, %rd126, %p46;
+ld.shared.f32 %f55, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+12];
+setp.leu.f32 %p47, %f55, %f54;
+selp.f32 %f56, %f54, %f55, %p47;
+ld.shared.u64 %rd128, [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+24];
+selp.b64 %rd129, %rd127, %rd128, %p47;
+st.shared.f32 [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK], %f56;
+st.shared.u64 [_ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV], %rd129;
+
+$L__BB0_27:
+bar.sync 0;
+setp.ge.s32 %p48, %r95, %r23;
+@%p48 bra $L__BB0_34;
+
+not.b32 %r78, %r95;
+add.s32 %r2, %r78, %r23;
+shr.u32 %r79, %r2, 7;
+add.s32 %r80, %r79, 1;
+and.b32 %r94, %r80, 3;
+setp.eq.s32 %p49, %r94, 0;
+@%p49 bra $L__BB0_31;
+
+shl.b32 %r81, %r95, 3;
+mov.u32 %r82, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r92, %r82, %r81;
+cvt.s64.s32 %rd130, %r95;
+mul.lo.s64 %rd131, %rd86, %rd3;
+add.s64 %rd132, %rd131, %rd130;
+shl.b64 %rd133, %rd132, 3;
+add.s64 %rd174, %rd2, %rd133;
+mul.lo.s64 %rd134, %rd81, %rd3;
+add.s64 %rd135, %rd134, %rd130;
+shl.b64 %rd136, %rd135, 2;
+add.s64 %rd173, %rd1, %rd136;
+shl.b32 %r83, %r95, 2;
+mov.u32 %r84, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r91, %r84, %r83;
+
+$L__BB0_30:
+.pragma "nounroll";
+ld.shared.f32 %f57, [%r91];
+st.global.f32 [%rd173], %f57;
+ld.shared.u64 %rd137, [%r92];
+st.global.u64 [%rd174], %rd137;
+add.s32 %r95, %r95, 128;
+add.s32 %r92, %r92, 1024;
+add.s64 %rd174, %rd174, 1024;
+add.s64 %rd173, %rd173, 512;
+add.s32 %r91, %r91, 512;
+add.s32 %r94, %r94, -1;
+setp.ne.s32 %p50, %r94, 0;
+@%p50 bra $L__BB0_30;
+
+$L__BB0_31:
+setp.lt.u32 %p51, %r2, 384;
+@%p51 bra $L__BB0_34;
+
+shl.b32 %r85, %r95, 3;
+mov.u32 %r86, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r87, %r86, %r85;
+add.s32 %r97, %r87, 2048;
+shl.b32 %r88, %r95, 2;
+mov.u32 %r89, _ZZN5faiss3gpu11blockSelectIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r90, %r89, %r88;
+add.s32 %r96, %r90, 1024;
+cvt.s64.s32 %rd138, %r95;
+mul.lo.s64 %rd139, %rd86, %rd3;
+add.s64 %rd140, %rd139, %rd138;
+shl.b64 %rd141, %rd140, 3;
+add.s64 %rd142, %rd2, %rd141;
+add.s64 %rd176, %rd142, 2048;
+mul.lo.s64 %rd143, %rd81, %rd3;
+add.s64 %rd144, %rd143, %rd138;
+shl.b64 %rd145, %rd144, 2;
+add.s64 %rd146, %rd1, %rd145;
+add.s64 %rd175, %rd146, 1024;
+
+$L__BB0_33:
+ld.shared.f32 %f58, [%r96+-1024];
+st.global.f32 [%rd175+-1024], %f58;
+ld.shared.u64 %rd147, [%r97+-2048];
+st.global.u64 [%rd176+-2048], %rd147;
+ld.shared.f32 %f59, [%r96+-512];
+st.global.f32 [%rd175+-512], %f59;
+ld.shared.u64 %rd148, [%r97+-1024];
+st.global.u64 [%rd176+-1024], %rd148;
+ld.shared.f32 %f60, [%r96];
+st.global.f32 [%rd175], %f60;
+ld.shared.u64 %rd149, [%r97];
+st.global.u64 [%rd176], %rd149;
+ld.shared.f32 %f61, [%r96+512];
+st.global.f32 [%rd175+512], %f61;
+ld.shared.u64 %rd150, [%r97+1024];
+st.global.u64 [%rd176+1024], %rd150;
+add.s32 %r97, %r97, 4096;
+add.s32 %r96, %r96, 2048;
+add.s64 %rd176, %rd176, 4096;
+add.s64 %rd175, %rd175, 2048;
+add.s32 %r95, %r95, 512;
+setp.lt.s32 %p52, %r95, %r23;
+@%p52 bra $L__BB0_33;
+
+$L__BB0_34:
+ret;
+
+}
+
+.visible .entry _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i(
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3[40],
+.param .f32 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_4,
+.param .u64 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_5,
+.param .u32 _ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_6
+)
+{
+.reg .pred %p<53>;
+.reg .f32 %f<73>;
+.reg .b32 %r<99>;
+.reg .b64 %rd<200>;
+
+	.shared .align 4 .b8 _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK[16];
+
+	.shared .align 8 .b8 _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV[32];
+
+ld.param.f32 %f66, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_4];
+ld.param.u64 %rd186, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_5];
+ld.param.u32 %r23, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_6];
+ld.param.u64 %rd93, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3+8];
+ld.param.u64 %rd92, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3];
+ld.param.u64 %rd88, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2+8];
+ld.param.u64 %rd87, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2];
+ld.param.u64 %rd98, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0];
+cvta.to.global.u64 %rd99, %rd98;
+ld.param.u64 %rd100, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1];
+cvta.to.global.u64 %rd101, %rd100;
+cvta.to.global.u64 %rd1, %rd87;
+cvta.to.global.u64 %rd2, %rd92;
+mov.u32 %r24, %ctaid.x;
+cvt.u64.u32 %rd3, %r24;
+mov.u32 %r95, %tid.x;
+cvt.u64.u32 %rd187, %r95;
+ld.param.u64 %rd7, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0+32];
+ld.param.u64 %rd102, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0+8];
+mul.lo.s64 %rd103, %rd102, %rd3;
+add.s64 %rd104, %rd103, %rd187;
+shl.b64 %rd105, %rd104, 2;
+add.s64 %rd188, %rd99, %rd105;
+ld.param.u64 %rd106, [_ZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1+8];
+mul.lo.s64 %rd107, %rd106, %rd3;
+add.s64 %rd108, %rd107, %rd187;
+shl.b64 %rd109, %rd108, 3;
+add.s64 %rd189, %rd101, %rd109;
+shr.s64 %rd110, %rd7, 63;
+shr.u64 %rd111, %rd110, 59;
+add.s64 %rd112, %rd7, %rd111;
+and.b64 %rd8, %rd112, -32;
+setp.le.s64 %p1, %rd8, %rd187;
+@%p1 bra $L__BB1_6;
+
+not.b64 %rd116, %rd187;
+add.s64 %rd9, %rd8, %rd116;
+shr.u64 %rd117, %rd9, 7;
+add.s64 %rd118, %rd117, 1;
+and.b64 %rd10, %rd118, 3;
+setp.eq.s64 %p2, %rd10, 0;
+@%p2 bra $L__BB1_4;
+
+neg.s64 %rd169, %rd10;
+
+$L__BB1_3:
+.pragma "nounroll";
+ld.global.f32 %f41, [%rd188];
+setp.leu.f32 %p3, %f41, %f66;
+selp.f32 %f66, %f66, %f41, %p3;
+ld.global.u64 %rd122, [%rd189];
+selp.b64 %rd186, %rd186, %rd122, %p3;
+add.s64 %rd187, %rd187, 128;
+add.s64 %rd189, %rd189, 1024;
+add.s64 %rd188, %rd188, 512;
+add.s64 %rd169, %rd169, 1;
+setp.ne.s64 %p4, %rd169, 0;
+@%p4 bra $L__BB1_3;
+
+$L__BB1_4:
+setp.lt.u64 %p5, %rd9, 384;
+@%p5 bra $L__BB1_6;
+
+$L__BB1_5:
+ld.global.f32 %f42, [%rd188];
+setp.leu.f32 %p6, %f42, %f66;
+selp.f32 %f43, %f66, %f42, %p6;
+ld.global.u64 %rd123, [%rd189];
+selp.b64 %rd124, %rd186, %rd123, %p6;
+ld.global.f32 %f44, [%rd188+512];
+setp.leu.f32 %p7, %f44, %f43;
+selp.f32 %f45, %f43, %f44, %p7;
+ld.global.u64 %rd125, [%rd189+1024];
+selp.b64 %rd126, %rd124, %rd125, %p7;
+ld.global.f32 %f46, [%rd188+1024];
+setp.leu.f32 %p8, %f46, %f45;
+selp.f32 %f47, %f45, %f46, %p8;
+ld.global.u64 %rd127, [%rd189+2048];
+selp.b64 %rd128, %rd126, %rd127, %p8;
+ld.global.f32 %f48, [%rd188+1536];
+setp.leu.f32 %p9, %f48, %f47;
+selp.f32 %f66, %f47, %f48, %p9;
+ld.global.u64 %rd129, [%rd189+3072];
+selp.b64 %rd186, %rd128, %rd129, %p9;
+add.s64 %rd188, %rd188, 2048;
+add.s64 %rd189, %rd189, 4096;
+add.s64 %rd187, %rd187, 512;
+setp.lt.s64 %p10, %rd187, %rd8;
+@%p10 bra $L__BB1_5;
+
+$L__BB1_6:
+setp.ge.s64 %p11, %rd187, %rd7;
+@%p11 bra $L__BB1_8;
+
+ld.global.f32 %f49, [%rd188];
+setp.leu.f32 %p12, %f49, %f66;
+selp.f32 %f66, %f66, %f49, %p12;
+ld.global.u64 %rd130, [%rd189];
+selp.b64 %rd186, %rd186, %rd130, %p12;
+
+$L__BB1_8:
+mov.b32 %r29, %f66;
+mov.u32 %r30, 31;
+mov.u32 %r31, 16;
+mov.u32 %r32, -1;
+shfl.sync.bfly.b32 %r33|%p13, %r29, %r31, %r30, %r32;
+mov.b32 %f12, %r33;
+
+	mov.b64 {%r25,%r26}, %rd186;
+
+	shfl.sync.bfly.b32 %r28|%p14, %r26, %r31, %r30, %r32;
+shfl.sync.bfly.b32 %r27|%p15, %r25, %r31, %r30, %r32;
+
+	mov.b64 %rd132, {%r27,%r28};
+
+	setp.gt.f32 %p16, %f66, %f12;
+mov.f32 %f68, %f66;
+mov.u64 %rd191, %rd186;
+@%p16 bra $L__BB1_11;
+
+setp.neu.f32 %p17, %f66, %f12;
+mov.f32 %f68, %f12;
+mov.u64 %rd191, %rd132;
+@%p17 bra $L__BB1_11;
+
+setp.gt.s64 %p18, %rd186, %rd132;
+selp.b64 %rd191, %rd186, %rd132, %p18;
+selp.f32 %f68, %f66, %f12, %p18;
+
+$L__BB1_11:
+mov.b32 %r38, %f68;
+mov.u32 %r40, 8;
+shfl.sync.bfly.b32 %r42|%p19, %r38, %r40, %r30, %r32;
+mov.b32 %f18, %r42;
+
+	mov.b64 {%r34,%r35}, %rd191;
+
+	shfl.sync.bfly.b32 %r37|%p20, %r35, %r40, %r30, %r32;
+shfl.sync.bfly.b32 %r36|%p21, %r34, %r40, %r30, %r32;
+
+	mov.b64 %rd134, {%r36,%r37};
+
+	setp.gt.f32 %p22, %f68, %f18;
+mov.f32 %f69, %f68;
+mov.u64 %rd192, %rd191;
+@%p22 bra $L__BB1_14;
+
+setp.neu.f32 %p23, %f68, %f18;
+mov.f32 %f69, %f18;
+mov.u64 %rd192, %rd134;
+@%p23 bra $L__BB1_14;
+
+setp.gt.s64 %p24, %rd191, %rd134;
+selp.b64 %rd192, %rd191, %rd134, %p24;
+selp.f32 %f69, %f68, %f18, %p24;
+
+$L__BB1_14:
+mov.b32 %r47, %f69;
+mov.u32 %r49, 4;
+shfl.sync.bfly.b32 %r51|%p25, %r47, %r49, %r30, %r32;
+mov.b32 %f24, %r51;
+
+	mov.b64 {%r43,%r44}, %rd192;
+
+	shfl.sync.bfly.b32 %r46|%p26, %r44, %r49, %r30, %r32;
+shfl.sync.bfly.b32 %r45|%p27, %r43, %r49, %r30, %r32;
+
+	mov.b64 %rd136, {%r45,%r46};
+
+	setp.gt.f32 %p28, %f69, %f24;
+mov.f32 %f70, %f69;
+mov.u64 %rd193, %rd192;
+@%p28 bra $L__BB1_17;
+
+setp.neu.f32 %p29, %f69, %f24;
+mov.f32 %f70, %f24;
+mov.u64 %rd193, %rd136;
+@%p29 bra $L__BB1_17;
+
+setp.gt.s64 %p30, %rd192, %rd136;
+selp.b64 %rd193, %rd192, %rd136, %p30;
+selp.f32 %f70, %f69, %f24, %p30;
+
+$L__BB1_17:
+mov.b32 %r56, %f70;
+mov.u32 %r58, 2;
+shfl.sync.bfly.b32 %r60|%p31, %r56, %r58, %r30, %r32;
+mov.b32 %f30, %r60;
+
+	mov.b64 {%r52,%r53}, %rd193;
+
+	shfl.sync.bfly.b32 %r55|%p32, %r53, %r58, %r30, %r32;
+shfl.sync.bfly.b32 %r54|%p33, %r52, %r58, %r30, %r32;
+
+	mov.b64 %rd138, {%r54,%r55};
+
+	setp.gt.f32 %p34, %f70, %f30;
+mov.f32 %f71, %f70;
+mov.u64 %rd194, %rd193;
+@%p34 bra $L__BB1_20;
+
+setp.neu.f32 %p35, %f70, %f30;
+mov.f32 %f71, %f30;
+mov.u64 %rd194, %rd138;
+@%p35 bra $L__BB1_20;
+
+setp.gt.s64 %p36, %rd193, %rd138;
+selp.b64 %rd194, %rd193, %rd138, %p36;
+selp.f32 %f71, %f70, %f30, %p36;
+
+$L__BB1_20:
+mov.b32 %r65, %f71;
+mov.u32 %r67, 1;
+shfl.sync.bfly.b32 %r69|%p37, %r65, %r67, %r30, %r32;
+mov.b32 %f36, %r69;
+
+	mov.b64 {%r61,%r62}, %rd194;
+
+	shfl.sync.bfly.b32 %r64|%p38, %r62, %r67, %r30, %r32;
+shfl.sync.bfly.b32 %r63|%p39, %r61, %r67, %r30, %r32;
+
+	mov.b64 %rd140, {%r63,%r64};
+
+	setp.gt.f32 %p40, %f71, %f36;
+mov.f32 %f72, %f71;
+mov.u64 %rd195, %rd194;
+@%p40 bra $L__BB1_23;
+
+setp.neu.f32 %p41, %f71, %f36;
+mov.f32 %f72, %f36;
+mov.u64 %rd195, %rd140;
+@%p41 bra $L__BB1_23;
+
+setp.gt.s64 %p42, %rd194, %rd140;
+selp.b64 %rd195, %rd194, %rd140, %p42;
+selp.f32 %f72, %f71, %f36, %p42;
+
+$L__BB1_23:
+
+	mov.u32 %r70, %laneid;
+
+	setp.ne.s32 %p43, %r70, 0;
+@%p43 bra $L__BB1_25;
+
+shr.u32 %r71, %r95, 5;
+shl.b32 %r72, %r71, 2;
+mov.u32 %r73, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r74, %r73, %r72;
+st.shared.f32 [%r74], %f72;
+shl.b32 %r75, %r71, 3;
+mov.u32 %r76, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r77, %r76, %r75;
+st.shared.u64 [%r77], %rd195;
+
+$L__BB1_25:
+bar.sync 0;
+setp.ne.s32 %p44, %r95, 0;
+@%p44 bra $L__BB1_27;
+
+ld.shared.f32 %f50, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK];
+ld.shared.f32 %f51, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+4];
+setp.leu.f32 %p45, %f51, %f50;
+selp.f32 %f52, %f50, %f51, %p45;
+ld.shared.u64 %rd141, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+8];
+ld.shared.u64 %rd142, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV];
+selp.b64 %rd143, %rd142, %rd141, %p45;
+ld.shared.f32 %f53, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+8];
+setp.leu.f32 %p46, %f53, %f52;
+selp.f32 %f54, %f52, %f53, %p46;
+ld.shared.u64 %rd144, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+16];
+selp.b64 %rd145, %rd143, %rd144, %p46;
+ld.shared.f32 %f55, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+12];
+setp.leu.f32 %p47, %f55, %f54;
+selp.f32 %f56, %f54, %f55, %p47;
+ld.shared.u64 %rd146, [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+24];
+selp.b64 %rd147, %rd145, %rd146, %p47;
+st.shared.f32 [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK], %f56;
+st.shared.u64 [_ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV], %rd147;
+
+$L__BB1_27:
+bar.sync 0;
+setp.ge.s32 %p48, %r95, %r23;
+@%p48 bra $L__BB1_34;
+
+not.b32 %r78, %r95;
+add.s32 %r2, %r78, %r23;
+shr.u32 %r79, %r2, 7;
+add.s32 %r80, %r79, 1;
+and.b32 %r94, %r80, 3;
+setp.eq.s32 %p49, %r94, 0;
+@%p49 bra $L__BB1_31;
+
+shl.b32 %r81, %r95, 3;
+mov.u32 %r82, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r92, %r82, %r81;
+cvt.s64.s32 %rd148, %r95;
+mul.lo.s64 %rd149, %rd93, %rd3;
+add.s64 %rd150, %rd149, %rd148;
+shl.b64 %rd151, %rd150, 3;
+add.s64 %rd197, %rd2, %rd151;
+mul.lo.s64 %rd152, %rd88, %rd3;
+add.s64 %rd153, %rd152, %rd148;
+shl.b64 %rd154, %rd153, 2;
+add.s64 %rd196, %rd1, %rd154;
+shl.b32 %r83, %r95, 2;
+mov.u32 %r84, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r91, %r84, %r83;
+
+$L__BB1_30:
+.pragma "nounroll";
+ld.shared.f32 %f57, [%r91];
+st.global.f32 [%rd196], %f57;
+ld.shared.u64 %rd155, [%r92];
+st.global.u64 [%rd197], %rd155;
+add.s32 %r95, %r95, 128;
+add.s32 %r92, %r92, 1024;
+add.s64 %rd197, %rd197, 1024;
+add.s64 %rd196, %rd196, 512;
+add.s32 %r91, %r91, 512;
+add.s32 %r94, %r94, -1;
+setp.ne.s32 %p50, %r94, 0;
+@%p50 bra $L__BB1_30;
+
+$L__BB1_31:
+setp.lt.u32 %p51, %r2, 384;
+@%p51 bra $L__BB1_34;
+
+shl.b32 %r85, %r95, 3;
+mov.u32 %r86, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r87, %r86, %r85;
+add.s32 %r97, %r87, 2048;
+shl.b32 %r88, %r95, 2;
+mov.u32 %r89, _ZZN5faiss3gpu15blockSelectPairIflLb1ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r90, %r89, %r88;
+add.s32 %r96, %r90, 1024;
+cvt.s64.s32 %rd156, %r95;
+mul.lo.s64 %rd157, %rd93, %rd3;
+add.s64 %rd158, %rd157, %rd156;
+shl.b64 %rd159, %rd158, 3;
+add.s64 %rd160, %rd2, %rd159;
+add.s64 %rd199, %rd160, 2048;
+mul.lo.s64 %rd161, %rd88, %rd3;
+add.s64 %rd162, %rd161, %rd156;
+shl.b64 %rd163, %rd162, 2;
+add.s64 %rd164, %rd1, %rd163;
+add.s64 %rd198, %rd164, 1024;
+
+$L__BB1_33:
+ld.shared.f32 %f58, [%r96+-1024];
+st.global.f32 [%rd198+-1024], %f58;
+ld.shared.u64 %rd165, [%r97+-2048];
+st.global.u64 [%rd199+-2048], %rd165;
+ld.shared.f32 %f59, [%r96+-512];
+st.global.f32 [%rd198+-512], %f59;
+ld.shared.u64 %rd166, [%r97+-1024];
+st.global.u64 [%rd199+-1024], %rd166;
+ld.shared.f32 %f60, [%r96];
+st.global.f32 [%rd198], %f60;
+ld.shared.u64 %rd167, [%r97];
+st.global.u64 [%rd199], %rd167;
+ld.shared.f32 %f61, [%r96+512];
+st.global.f32 [%rd198+512], %f61;
+ld.shared.u64 %rd168, [%r97+1024];
+st.global.u64 [%rd199+1024], %rd168;
+add.s32 %r97, %r97, 4096;
+add.s32 %r96, %r96, 2048;
+add.s64 %rd199, %rd199, 4096;
+add.s64 %rd198, %rd198, 2048;
+add.s32 %r95, %r95, 512;
+setp.lt.s32 %p52, %r95, %r23;
+@%p52 bra $L__BB1_33;
+
+$L__BB1_34:
+ret;
+
+}
+
+.visible .entry _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i(
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0[40],
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1[40],
+.param .align 8 .b8 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2[40],
+.param .f32 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_3,
+.param .u64 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_4,
+.param .u32 _ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_5
+)
+{
+.reg .pred %p<53>;
+.reg .f32 %f<73>;
+.reg .b32 %r<99>;
+.reg .b64 %rd<177>;
+
+	.shared .align 4 .b8 _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK[16];
+
+	.shared .align 8 .b8 _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV[32];
+
+ld.param.f32 %f66, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_3];
+ld.param.u64 %rd164, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_4];
+ld.param.u32 %r23, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_5];
+ld.param.u64 %rd86, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2+8];
+ld.param.u64 %rd85, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_2];
+ld.param.u64 %rd81, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1+8];
+ld.param.u64 %rd80, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_1];
+ld.param.u64 %rd91, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0];
+cvta.to.global.u64 %rd92, %rd91;
+cvta.to.global.u64 %rd1, %rd80;
+cvta.to.global.u64 %rd2, %rd85;
+mov.u32 %r24, %ctaid.x;
+cvt.u64.u32 %rd3, %r24;
+mov.u32 %r95, %tid.x;
+cvt.u64.u32 %rd165, %r95;
+ld.param.u64 %rd6, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0+32];
+ld.param.u64 %rd93, [_ZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_i_param_0+8];
+mul.lo.s64 %rd94, %rd93, %rd3;
+add.s64 %rd95, %rd94, %rd165;
+shl.b64 %rd96, %rd95, 2;
+add.s64 %rd166, %rd92, %rd96;
+shr.s64 %rd97, %rd6, 63;
+shr.u64 %rd98, %rd97, 59;
+add.s64 %rd99, %rd6, %rd98;
+and.b64 %rd7, %rd99, -32;
+setp.le.s64 %p1, %rd7, %rd165;
+@%p1 bra $L__BB2_6;
+
+not.b64 %rd102, %rd165;
+add.s64 %rd8, %rd7, %rd102;
+shr.u64 %rd103, %rd8, 7;
+add.s64 %rd104, %rd103, 1;
+and.b64 %rd9, %rd104, 3;
+setp.eq.s64 %p2, %rd9, 0;
+@%p2 bra $L__BB2_4;
+
+neg.s64 %rd151, %rd9;
+
+$L__BB2_3:
+.pragma "nounroll";
+ld.global.f32 %f41, [%rd166];
+setp.geu.f32 %p3, %f41, %f66;
+selp.f32 %f66, %f66, %f41, %p3;
+selp.b64 %rd164, %rd164, %rd165, %p3;
+add.s64 %rd165, %rd165, 128;
+add.s64 %rd166, %rd166, 512;
+add.s64 %rd151, %rd151, 1;
+setp.ne.s64 %p4, %rd151, 0;
+@%p4 bra $L__BB2_3;
+
+$L__BB2_4:
+setp.lt.u64 %p5, %rd8, 384;
+@%p5 bra $L__BB2_6;
+
+$L__BB2_5:
+ld.global.f32 %f42, [%rd166];
+setp.geu.f32 %p6, %f42, %f66;
+selp.f32 %f43, %f66, %f42, %p6;
+selp.b64 %rd107, %rd164, %rd165, %p6;
+ld.global.f32 %f44, [%rd166+512];
+setp.geu.f32 %p7, %f44, %f43;
+selp.f32 %f45, %f43, %f44, %p7;
+add.s64 %rd108, %rd165, 128;
+selp.b64 %rd109, %rd107, %rd108, %p7;
+ld.global.f32 %f46, [%rd166+1024];
+setp.geu.f32 %p8, %f46, %f45;
+selp.f32 %f47, %f45, %f46, %p8;
+add.s64 %rd110, %rd165, 256;
+selp.b64 %rd111, %rd109, %rd110, %p8;
+ld.global.f32 %f48, [%rd166+1536];
+setp.geu.f32 %p9, %f48, %f47;
+selp.f32 %f66, %f47, %f48, %p9;
+add.s64 %rd112, %rd165, 384;
+selp.b64 %rd164, %rd111, %rd112, %p9;
+add.s64 %rd166, %rd166, 2048;
+add.s64 %rd165, %rd165, 512;
+setp.lt.s64 %p10, %rd165, %rd7;
+@%p10 bra $L__BB2_5;
+
+$L__BB2_6:
+setp.ge.s64 %p11, %rd165, %rd6;
+@%p11 bra $L__BB2_8;
+
+ld.global.f32 %f49, [%rd166];
+setp.geu.f32 %p12, %f49, %f66;
+selp.f32 %f66, %f66, %f49, %p12;
+selp.b64 %rd164, %rd164, %rd165, %p12;
+
+$L__BB2_8:
+mov.b32 %r29, %f66;
+mov.u32 %r30, 31;
+mov.u32 %r31, 16;
+mov.u32 %r32, -1;
+shfl.sync.bfly.b32 %r33|%p13, %r29, %r31, %r30, %r32;
+mov.b32 %f12, %r33;
+
+	mov.b64 {%r25,%r26}, %rd164;
+
+	shfl.sync.bfly.b32 %r28|%p14, %r26, %r31, %r30, %r32;
+shfl.sync.bfly.b32 %r27|%p15, %r25, %r31, %r30, %r32;
+
+	mov.b64 %rd114, {%r27,%r28};
+
+	setp.lt.f32 %p16, %f66, %f12;
+mov.f32 %f68, %f66;
+mov.u64 %rd168, %rd164;
+@%p16 bra $L__BB2_11;
+
+setp.neu.f32 %p17, %f66, %f12;
+mov.f32 %f68, %f12;
+mov.u64 %rd168, %rd114;
+@%p17 bra $L__BB2_11;
+
+setp.lt.s64 %p18, %rd164, %rd114;
+selp.b64 %rd168, %rd164, %rd114, %p18;
+selp.f32 %f68, %f66, %f12, %p18;
+
+$L__BB2_11:
+mov.b32 %r38, %f68;
+mov.u32 %r40, 8;
+shfl.sync.bfly.b32 %r42|%p19, %r38, %r40, %r30, %r32;
+mov.b32 %f18, %r42;
+
+	mov.b64 {%r34,%r35}, %rd168;
+
+	shfl.sync.bfly.b32 %r37|%p20, %r35, %r40, %r30, %r32;
+shfl.sync.bfly.b32 %r36|%p21, %r34, %r40, %r30, %r32;
+
+	mov.b64 %rd116, {%r36,%r37};
+
+	setp.lt.f32 %p22, %f68, %f18;
+mov.f32 %f69, %f68;
+mov.u64 %rd169, %rd168;
+@%p22 bra $L__BB2_14;
+
+setp.neu.f32 %p23, %f68, %f18;
+mov.f32 %f69, %f18;
+mov.u64 %rd169, %rd116;
+@%p23 bra $L__BB2_14;
+
+setp.lt.s64 %p24, %rd168, %rd116;
+selp.b64 %rd169, %rd168, %rd116, %p24;
+selp.f32 %f69, %f68, %f18, %p24;
+
+$L__BB2_14:
+mov.b32 %r47, %f69;
+mov.u32 %r49, 4;
+shfl.sync.bfly.b32 %r51|%p25, %r47, %r49, %r30, %r32;
+mov.b32 %f24, %r51;
+
+	mov.b64 {%r43,%r44}, %rd169;
+
+	shfl.sync.bfly.b32 %r46|%p26, %r44, %r49, %r30, %r32;
+shfl.sync.bfly.b32 %r45|%p27, %r43, %r49, %r30, %r32;
+
+	mov.b64 %rd118, {%r45,%r46};
+
+	setp.lt.f32 %p28, %f69, %f24;
+mov.f32 %f70, %f69;
+mov.u64 %rd170, %rd169;
+@%p28 bra $L__BB2_17;
+
+setp.neu.f32 %p29, %f69, %f24;
+mov.f32 %f70, %f24;
+mov.u64 %rd170, %rd118;
+@%p29 bra $L__BB2_17;
+
+setp.lt.s64 %p30, %rd169, %rd118;
+selp.b64 %rd170, %rd169, %rd118, %p30;
+selp.f32 %f70, %f69, %f24, %p30;
+
+$L__BB2_17:
+mov.b32 %r56, %f70;
+mov.u32 %r58, 2;
+shfl.sync.bfly.b32 %r60|%p31, %r56, %r58, %r30, %r32;
+mov.b32 %f30, %r60;
+
+	mov.b64 {%r52,%r53}, %rd170;
+
+	shfl.sync.bfly.b32 %r55|%p32, %r53, %r58, %r30, %r32;
+shfl.sync.bfly.b32 %r54|%p33, %r52, %r58, %r30, %r32;
+
+	mov.b64 %rd120, {%r54,%r55};
+
+	setp.lt.f32 %p34, %f70, %f30;
+mov.f32 %f71, %f70;
+mov.u64 %rd171, %rd170;
+@%p34 bra $L__BB2_20;
+
+setp.neu.f32 %p35, %f70, %f30;
+mov.f32 %f71, %f30;
+mov.u64 %rd171, %rd120;
+@%p35 bra $L__BB2_20;
+
+setp.lt.s64 %p36, %rd170, %rd120;
+selp.b64 %rd171, %rd170, %rd120, %p36;
+selp.f32 %f71, %f70, %f30, %p36;
+
+$L__BB2_20:
+mov.b32 %r65, %f71;
+mov.u32 %r67, 1;
+shfl.sync.bfly.b32 %r69|%p37, %r65, %r67, %r30, %r32;
+mov.b32 %f36, %r69;
+
+	mov.b64 {%r61,%r62}, %rd171;
+
+	shfl.sync.bfly.b32 %r64|%p38, %r62, %r67, %r30, %r32;
+shfl.sync.bfly.b32 %r63|%p39, %r61, %r67, %r30, %r32;
+
+	mov.b64 %rd122, {%r63,%r64};
+
+	setp.lt.f32 %p40, %f71, %f36;
+mov.f32 %f72, %f71;
+mov.u64 %rd172, %rd171;
+@%p40 bra $L__BB2_23;
+
+setp.neu.f32 %p41, %f71, %f36;
+mov.f32 %f72, %f36;
+mov.u64 %rd172, %rd122;
+@%p41 bra $L__BB2_23;
+
+setp.lt.s64 %p42, %rd171, %rd122;
+selp.b64 %rd172, %rd171, %rd122, %p42;
+selp.f32 %f72, %f71, %f36, %p42;
+
+$L__BB2_23:
+
+	mov.u32 %r70, %laneid;
+
+	setp.ne.s32 %p43, %r70, 0;
+@%p43 bra $L__BB2_25;
+
+shr.u32 %r71, %r95, 5;
+shl.b32 %r72, %r71, 2;
+mov.u32 %r73, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r74, %r73, %r72;
+st.shared.f32 [%r74], %f72;
+shl.b32 %r75, %r71, 3;
+mov.u32 %r76, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r77, %r76, %r75;
+st.shared.u64 [%r77], %rd172;
+
+$L__BB2_25:
+bar.sync 0;
+setp.ne.s32 %p44, %r95, 0;
+@%p44 bra $L__BB2_27;
+
+ld.shared.f32 %f50, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK];
+ld.shared.f32 %f51, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+4];
+setp.geu.f32 %p45, %f51, %f50;
+selp.f32 %f52, %f50, %f51, %p45;
+ld.shared.u64 %rd123, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+8];
+ld.shared.u64 %rd124, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV];
+selp.b64 %rd125, %rd124, %rd123, %p45;
+ld.shared.f32 %f53, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+8];
+setp.geu.f32 %p46, %f53, %f52;
+selp.f32 %f54, %f52, %f53, %p46;
+ld.shared.u64 %rd126, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+16];
+selp.b64 %rd127, %rd125, %rd126, %p46;
+ld.shared.f32 %f55, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK+12];
+setp.geu.f32 %p47, %f55, %f54;
+selp.f32 %f56, %f54, %f55, %p47;
+ld.shared.u64 %rd128, [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV+24];
+selp.b64 %rd129, %rd127, %rd128, %p47;
+st.shared.f32 [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK], %f56;
+st.shared.u64 [_ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV], %rd129;
+
+$L__BB2_27:
+bar.sync 0;
+setp.ge.s32 %p48, %r95, %r23;
+@%p48 bra $L__BB2_34;
+
+not.b32 %r78, %r95;
+add.s32 %r2, %r78, %r23;
+shr.u32 %r79, %r2, 7;
+add.s32 %r80, %r79, 1;
+and.b32 %r94, %r80, 3;
+setp.eq.s32 %p49, %r94, 0;
+@%p49 bra $L__BB2_31;
+
+shl.b32 %r81, %r95, 3;
+mov.u32 %r82, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r92, %r82, %r81;
+cvt.s64.s32 %rd130, %r95;
+mul.lo.s64 %rd131, %rd86, %rd3;
+add.s64 %rd132, %rd131, %rd130;
+shl.b64 %rd133, %rd132, 3;
+add.s64 %rd174, %rd2, %rd133;
+mul.lo.s64 %rd134, %rd81, %rd3;
+add.s64 %rd135, %rd134, %rd130;
+shl.b64 %rd136, %rd135, 2;
+add.s64 %rd173, %rd1, %rd136;
+shl.b32 %r83, %r95, 2;
+mov.u32 %r84, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r91, %r84, %r83;
+
+$L__BB2_30:
+.pragma "nounroll";
+ld.shared.f32 %f57, [%r91];
+st.global.f32 [%rd173], %f57;
+ld.shared.u64 %rd137, [%r92];
+st.global.u64 [%rd174], %rd137;
+add.s32 %r95, %r95, 128;
+add.s32 %r92, %r92, 1024;
+add.s64 %rd174, %rd174, 1024;
+add.s64 %rd173, %rd173, 512;
+add.s32 %r91, %r91, 512;
+add.s32 %r94, %r94, -1;
+setp.ne.s32 %p50, %r94, 0;
+@%p50 bra $L__BB2_30;
+
+$L__BB2_31:
+setp.lt.u32 %p51, %r2, 384;
+@%p51 bra $L__BB2_34;
+
+shl.b32 %r85, %r95, 3;
+mov.u32 %r86, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemV;
+add.s32 %r87, %r86, %r85;
+add.s32 %r97, %r87, 2048;
+shl.b32 %r88, %r95, 2;
+mov.u32 %r89, _ZZN5faiss3gpu11blockSelectIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEES6_NS2_IT0_Li2ELb1ElS5_EES3_S7_iE5smemK;
+add.s32 %r90, %r89, %r88;
+add.s32 %r96, %r90, 1024;
+cvt.s64.s32 %rd138, %r95;
+mul.lo.s64 %rd139, %rd86, %rd3;
+add.s64 %rd140, %rd139, %rd138;
+shl.b64 %rd141, %rd140, 3;
+add.s64 %rd142, %rd2, %rd141;
+add.s64 %rd176, %rd142, 2048;
+mul.lo.s64 %rd143, %rd81, %rd3;
+add.s64 %rd144, %rd143, %rd138;
+shl.b64 %rd145, %rd144, 2;
+add.s64 %rd146, %rd1, %rd145;
+add.s64 %rd175, %rd146, 1024;
+
+$L__BB2_33:
+ld.shared.f32 %f58, [%r96+-1024];
+st.global.f32 [%rd175+-1024], %f58;
+ld.shared.u64 %rd147, [%r97+-2048];
+st.global.u64 [%rd176+-2048], %rd147;
+ld.shared.f32 %f59, [%r96+-512];
+st.global.f32 [%rd175+-512], %f59;
+ld.shared.u64 %rd148, [%r97+-1024];
+st.global.u64 [%rd176+-1024], %rd148;
+ld.shared.f32 %f60, [%r96];
+st.global.f32 [%rd175], %f60;
+ld.shared.u64 %rd149, [%r97];
+st.global.u64 [%rd176], %rd149;
+ld.shared.f32 %f61, [%r96+512];
+st.global.f32 [%rd175+512], %f61;
+ld.shared.u64 %rd150, [%r97+1024];
+st.global.u64 [%rd176+1024], %rd150;
+add.s32 %r97, %r97, 4096;
+add.s32 %r96, %r96, 2048;
+add.s64 %rd176, %rd176, 4096;
+add.s64 %rd175, %rd175, 2048;
+add.s32 %r95, %r95, 512;
+setp.lt.s32 %p52, %r95, %r23;
+@%p52 bra $L__BB2_33;
+
+$L__BB2_34:
+ret;
+
+}
+
+.visible .entry _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i(
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2[40],
+.param .align 8 .b8 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3[40],
+.param .f32 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_4,
+.param .u64 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_5,
+.param .u32 _ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_6
+)
+{
+.reg .pred %p<53>;
+.reg .f32 %f<73>;
+.reg .b32 %r<99>;
+.reg .b64 %rd<200>;
+
+	.shared .align 4 .b8 _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK[16];
+
+	.shared .align 8 .b8 _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV[32];
+
+ld.param.f32 %f66, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_4];
+ld.param.u64 %rd186, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_5];
+ld.param.u32 %r23, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_6];
+ld.param.u64 %rd93, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3+8];
+ld.param.u64 %rd92, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_3];
+ld.param.u64 %rd88, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2+8];
+ld.param.u64 %rd87, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_2];
+ld.param.u64 %rd98, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0];
+cvta.to.global.u64 %rd99, %rd98;
+ld.param.u64 %rd100, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1];
+cvta.to.global.u64 %rd101, %rd100;
+cvta.to.global.u64 %rd1, %rd87;
+cvta.to.global.u64 %rd2, %rd92;
+mov.u32 %r24, %ctaid.x;
+cvt.u64.u32 %rd3, %r24;
+mov.u32 %r95, %tid.x;
+cvt.u64.u32 %rd187, %r95;
+ld.param.u64 %rd7, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0+32];
+ld.param.u64 %rd102, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_0+8];
+mul.lo.s64 %rd103, %rd102, %rd3;
+add.s64 %rd104, %rd103, %rd187;
+shl.b64 %rd105, %rd104, 2;
+add.s64 %rd188, %rd99, %rd105;
+ld.param.u64 %rd106, [_ZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_i_param_1+8];
+mul.lo.s64 %rd107, %rd106, %rd3;
+add.s64 %rd108, %rd107, %rd187;
+shl.b64 %rd109, %rd108, 3;
+add.s64 %rd189, %rd101, %rd109;
+shr.s64 %rd110, %rd7, 63;
+shr.u64 %rd111, %rd110, 59;
+add.s64 %rd112, %rd7, %rd111;
+and.b64 %rd8, %rd112, -32;
+setp.le.s64 %p1, %rd8, %rd187;
+@%p1 bra $L__BB3_6;
+
+not.b64 %rd116, %rd187;
+add.s64 %rd9, %rd8, %rd116;
+shr.u64 %rd117, %rd9, 7;
+add.s64 %rd118, %rd117, 1;
+and.b64 %rd10, %rd118, 3;
+setp.eq.s64 %p2, %rd10, 0;
+@%p2 bra $L__BB3_4;
+
+neg.s64 %rd169, %rd10;
+
+$L__BB3_3:
+.pragma "nounroll";
+ld.global.f32 %f41, [%rd188];
+setp.geu.f32 %p3, %f41, %f66;
+selp.f32 %f66, %f66, %f41, %p3;
+ld.global.u64 %rd122, [%rd189];
+selp.b64 %rd186, %rd186, %rd122, %p3;
+add.s64 %rd187, %rd187, 128;
+add.s64 %rd189, %rd189, 1024;
+add.s64 %rd188, %rd188, 512;
+add.s64 %rd169, %rd169, 1;
+setp.ne.s64 %p4, %rd169, 0;
+@%p4 bra $L__BB3_3;
+
+$L__BB3_4:
+setp.lt.u64 %p5, %rd9, 384;
+@%p5 bra $L__BB3_6;
+
+$L__BB3_5:
+ld.global.f32 %f42, [%rd188];
+setp.geu.f32 %p6, %f42, %f66;
+selp.f32 %f43, %f66, %f42, %p6;
+ld.global.u64 %rd123, [%rd189];
+selp.b64 %rd124, %rd186, %rd123, %p6;
+ld.global.f32 %f44, [%rd188+512];
+setp.geu.f32 %p7, %f44, %f43;
+selp.f32 %f45, %f43, %f44, %p7;
+ld.global.u64 %rd125, [%rd189+1024];
+selp.b64 %rd126, %rd124, %rd125, %p7;
+ld.global.f32 %f46, [%rd188+1024];
+setp.geu.f32 %p8, %f46, %f45;
+selp.f32 %f47, %f45, %f46, %p8;
+ld.global.u64 %rd127, [%rd189+2048];
+selp.b64 %rd128, %rd126, %rd127, %p8;
+ld.global.f32 %f48, [%rd188+1536];
+setp.geu.f32 %p9, %f48, %f47;
+selp.f32 %f66, %f47, %f48, %p9;
+ld.global.u64 %rd129, [%rd189+3072];
+selp.b64 %rd186, %rd128, %rd129, %p9;
+add.s64 %rd188, %rd188, 2048;
+add.s64 %rd189, %rd189, 4096;
+add.s64 %rd187, %rd187, 512;
+setp.lt.s64 %p10, %rd187, %rd8;
+@%p10 bra $L__BB3_5;
+
+$L__BB3_6:
+setp.ge.s64 %p11, %rd187, %rd7;
+@%p11 bra $L__BB3_8;
+
+ld.global.f32 %f49, [%rd188];
+setp.geu.f32 %p12, %f49, %f66;
+selp.f32 %f66, %f66, %f49, %p12;
+ld.global.u64 %rd130, [%rd189];
+selp.b64 %rd186, %rd186, %rd130, %p12;
+
+$L__BB3_8:
+mov.b32 %r29, %f66;
+mov.u32 %r30, 31;
+mov.u32 %r31, 16;
+mov.u32 %r32, -1;
+shfl.sync.bfly.b32 %r33|%p13, %r29, %r31, %r30, %r32;
+mov.b32 %f12, %r33;
+
+	mov.b64 {%r25,%r26}, %rd186;
+
+	shfl.sync.bfly.b32 %r28|%p14, %r26, %r31, %r30, %r32;
+shfl.sync.bfly.b32 %r27|%p15, %r25, %r31, %r30, %r32;
+
+	mov.b64 %rd132, {%r27,%r28};
+
+	setp.lt.f32 %p16, %f66, %f12;
+mov.f32 %f68, %f66;
+mov.u64 %rd191, %rd186;
+@%p16 bra $L__BB3_11;
+
+setp.neu.f32 %p17, %f66, %f12;
+mov.f32 %f68, %f12;
+mov.u64 %rd191, %rd132;
+@%p17 bra $L__BB3_11;
+
+setp.lt.s64 %p18, %rd186, %rd132;
+selp.b64 %rd191, %rd186, %rd132, %p18;
+selp.f32 %f68, %f66, %f12, %p18;
+
+$L__BB3_11:
+mov.b32 %r38, %f68;
+mov.u32 %r40, 8;
+shfl.sync.bfly.b32 %r42|%p19, %r38, %r40, %r30, %r32;
+mov.b32 %f18, %r42;
+
+	mov.b64 {%r34,%r35}, %rd191;
+
+	shfl.sync.bfly.b32 %r37|%p20, %r35, %r40, %r30, %r32;
+shfl.sync.bfly.b32 %r36|%p21, %r34, %r40, %r30, %r32;
+
+	mov.b64 %rd134, {%r36,%r37};
+
+	setp.lt.f32 %p22, %f68, %f18;
+mov.f32 %f69, %f68;
+mov.u64 %rd192, %rd191;
+@%p22 bra $L__BB3_14;
+
+setp.neu.f32 %p23, %f68, %f18;
+mov.f32 %f69, %f18;
+mov.u64 %rd192, %rd134;
+@%p23 bra $L__BB3_14;
+
+setp.lt.s64 %p24, %rd191, %rd134;
+selp.b64 %rd192, %rd191, %rd134, %p24;
+selp.f32 %f69, %f68, %f18, %p24;
+
+$L__BB3_14:
+mov.b32 %r47, %f69;
+mov.u32 %r49, 4;
+shfl.sync.bfly.b32 %r51|%p25, %r47, %r49, %r30, %r32;
+mov.b32 %f24, %r51;
+
+	mov.b64 {%r43,%r44}, %rd192;
+
+	shfl.sync.bfly.b32 %r46|%p26, %r44, %r49, %r30, %r32;
+shfl.sync.bfly.b32 %r45|%p27, %r43, %r49, %r30, %r32;
+
+	mov.b64 %rd136, {%r45,%r46};
+
+	setp.lt.f32 %p28, %f69, %f24;
+mov.f32 %f70, %f69;
+mov.u64 %rd193, %rd192;
+@%p28 bra $L__BB3_17;
+
+setp.neu.f32 %p29, %f69, %f24;
+mov.f32 %f70, %f24;
+mov.u64 %rd193, %rd136;
+@%p29 bra $L__BB3_17;
+
+setp.lt.s64 %p30, %rd192, %rd136;
+selp.b64 %rd193, %rd192, %rd136, %p30;
+selp.f32 %f70, %f69, %f24, %p30;
+
+$L__BB3_17:
+mov.b32 %r56, %f70;
+mov.u32 %r58, 2;
+shfl.sync.bfly.b32 %r60|%p31, %r56, %r58, %r30, %r32;
+mov.b32 %f30, %r60;
+
+	mov.b64 {%r52,%r53}, %rd193;
+
+	shfl.sync.bfly.b32 %r55|%p32, %r53, %r58, %r30, %r32;
+shfl.sync.bfly.b32 %r54|%p33, %r52, %r58, %r30, %r32;
+
+	mov.b64 %rd138, {%r54,%r55};
+
+	setp.lt.f32 %p34, %f70, %f30;
+mov.f32 %f71, %f70;
+mov.u64 %rd194, %rd193;
+@%p34 bra $L__BB3_20;
+
+setp.neu.f32 %p35, %f70, %f30;
+mov.f32 %f71, %f30;
+mov.u64 %rd194, %rd138;
+@%p35 bra $L__BB3_20;
+
+setp.lt.s64 %p36, %rd193, %rd138;
+selp.b64 %rd194, %rd193, %rd138, %p36;
+selp.f32 %f71, %f70, %f30, %p36;
+
+$L__BB3_20:
+mov.b32 %r65, %f71;
+mov.u32 %r67, 1;
+shfl.sync.bfly.b32 %r69|%p37, %r65, %r67, %r30, %r32;
+mov.b32 %f36, %r69;
+
+	mov.b64 {%r61,%r62}, %rd194;
+
+	shfl.sync.bfly.b32 %r64|%p38, %r62, %r67, %r30, %r32;
+shfl.sync.bfly.b32 %r63|%p39, %r61, %r67, %r30, %r32;
+
+	mov.b64 %rd140, {%r63,%r64};
+
+	setp.lt.f32 %p40, %f71, %f36;
+mov.f32 %f72, %f71;
+mov.u64 %rd195, %rd194;
+@%p40 bra $L__BB3_23;
+
+setp.neu.f32 %p41, %f71, %f36;
+mov.f32 %f72, %f36;
+mov.u64 %rd195, %rd140;
+@%p41 bra $L__BB3_23;
+
+setp.lt.s64 %p42, %rd194, %rd140;
+selp.b64 %rd195, %rd194, %rd140, %p42;
+selp.f32 %f72, %f71, %f36, %p42;
+
+$L__BB3_23:
+
+	mov.u32 %r70, %laneid;
+
+	setp.ne.s32 %p43, %r70, 0;
+@%p43 bra $L__BB3_25;
+
+shr.u32 %r71, %r95, 5;
+shl.b32 %r72, %r71, 2;
+mov.u32 %r73, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r74, %r73, %r72;
+st.shared.f32 [%r74], %f72;
+shl.b32 %r75, %r71, 3;
+mov.u32 %r76, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r77, %r76, %r75;
+st.shared.u64 [%r77], %rd195;
+
+$L__BB3_25:
+bar.sync 0;
+setp.ne.s32 %p44, %r95, 0;
+@%p44 bra $L__BB3_27;
+
+ld.shared.f32 %f50, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK];
+ld.shared.f32 %f51, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+4];
+setp.geu.f32 %p45, %f51, %f50;
+selp.f32 %f52, %f50, %f51, %p45;
+ld.shared.u64 %rd141, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+8];
+ld.shared.u64 %rd142, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV];
+selp.b64 %rd143, %rd142, %rd141, %p45;
+ld.shared.f32 %f53, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+8];
+setp.geu.f32 %p46, %f53, %f52;
+selp.f32 %f54, %f52, %f53, %p46;
+ld.shared.u64 %rd144, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+16];
+selp.b64 %rd145, %rd143, %rd144, %p46;
+ld.shared.f32 %f55, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK+12];
+setp.geu.f32 %p47, %f55, %f54;
+selp.f32 %f56, %f54, %f55, %p47;
+ld.shared.u64 %rd146, [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV+24];
+selp.b64 %rd147, %rd145, %rd146, %p47;
+st.shared.f32 [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK], %f56;
+st.shared.u64 [_ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV], %rd147;
+
+$L__BB3_27:
+bar.sync 0;
+setp.ge.s32 %p48, %r95, %r23;
+@%p48 bra $L__BB3_34;
+
+not.b32 %r78, %r95;
+add.s32 %r2, %r78, %r23;
+shr.u32 %r79, %r2, 7;
+add.s32 %r80, %r79, 1;
+and.b32 %r94, %r80, 3;
+setp.eq.s32 %p49, %r94, 0;
+@%p49 bra $L__BB3_31;
+
+shl.b32 %r81, %r95, 3;
+mov.u32 %r82, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r92, %r82, %r81;
+cvt.s64.s32 %rd148, %r95;
+mul.lo.s64 %rd149, %rd93, %rd3;
+add.s64 %rd150, %rd149, %rd148;
+shl.b64 %rd151, %rd150, 3;
+add.s64 %rd197, %rd2, %rd151;
+mul.lo.s64 %rd152, %rd88, %rd3;
+add.s64 %rd153, %rd152, %rd148;
+shl.b64 %rd154, %rd153, 2;
+add.s64 %rd196, %rd1, %rd154;
+shl.b32 %r83, %r95, 2;
+mov.u32 %r84, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r91, %r84, %r83;
+
+$L__BB3_30:
+.pragma "nounroll";
+ld.shared.f32 %f57, [%r91];
+st.global.f32 [%rd196], %f57;
+ld.shared.u64 %rd155, [%r92];
+st.global.u64 [%rd197], %rd155;
+add.s32 %r95, %r95, 128;
+add.s32 %r92, %r92, 1024;
+add.s64 %rd197, %rd197, 1024;
+add.s64 %rd196, %rd196, 512;
+add.s32 %r91, %r91, 512;
+add.s32 %r94, %r94, -1;
+setp.ne.s32 %p50, %r94, 0;
+@%p50 bra $L__BB3_30;
+
+$L__BB3_31:
+setp.lt.u32 %p51, %r2, 384;
+@%p51 bra $L__BB3_34;
+
+shl.b32 %r85, %r95, 3;
+mov.u32 %r86, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemV;
+add.s32 %r87, %r86, %r85;
+add.s32 %r97, %r87, 2048;
+shl.b32 %r88, %r95, 2;
+mov.u32 %r89, _ZZN5faiss3gpu15blockSelectPairIflLb0ELi1ELi1ELi128EEEvNS0_6TensorIT_Li2ELb1ElNS0_6traits16DefaultPtrTraitsEEENS2_IT0_Li2ELb1ElS5_EES6_S8_S3_S7_iE5smemK;
+add.s32 %r90, %r89, %r88;
+add.s32 %r96, %r90, 1024;
+cvt.s64.s32 %rd156, %r95;
+mul.lo.s64 %rd157, %rd93, %rd3;
+add.s64 %rd158, %rd157, %rd156;
+shl.b64 %rd159, %rd158, 3;
+add.s64 %rd160, %rd2, %rd159;
+add.s64 %rd199, %rd160, 2048;
+mul.lo.s64 %rd161, %rd88, %rd3;
+add.s64 %rd162, %rd161, %rd156;
+shl.b64 %rd163, %rd162, 2;
+add.s64 %rd164, %rd1, %rd163;
+add.s64 %rd198, %rd164, 1024;
+
+$L__BB3_33:
+ld.shared.f32 %f58, [%r96+-1024];
+st.global.f32 [%rd198+-1024], %f58;
+ld.shared.u64 %rd165, [%r97+-2048];
+st.global.u64 [%rd199+-2048], %rd165;
+ld.shared.f32 %f59, [%r96+-512];
+st.global.f32 [%rd198+-512], %f59;
+ld.shared.u64 %rd166, [%r97+-1024];
+st.global.u64 [%rd199+-1024], %rd166;
+ld.shared.f32 %f60, [%r96];
+st.global.f32 [%rd198], %f60;
+ld.shared.u64 %rd167, [%r97];
+st.global.u64 [%rd199], %rd167;
+ld.shared.f32 %f61, [%r96+512];
+st.global.f32 [%rd198+512], %f61;
+ld.shared.u64 %rd168, [%r97+1024];
+st.global.u64 [%rd199+1024], %rd168;
+add.s32 %r97, %r97, 4096;
+add.s32 %r96, %r96, 2048;
+add.s64 %rd199, %rd199, 4096;
+add.s64 %rd198, %rd198, 2048;
+add.s32 %r95, %r95, 512;
+setp.lt.s32 %p52, %r95, %r23;
+@%p52 bra $L__BB3_33;
+
+$L__BB3_34:
+ret;
+
+}
+
+.visible .entry _ZN3cub11EmptyKernelIvEEvv()
+{
+
+
+
+ret;
+
+}
+

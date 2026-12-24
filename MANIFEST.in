@@ -1,0 +1,4 @@
+include README.md LICENSE NOTICE CITATION.cff
+prune selector_check
+prune tests
+global-exclude *.so *.cu *.cuh *.c *.pyc

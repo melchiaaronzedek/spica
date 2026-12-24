@@ -1,0 +1,7 @@
+PTX (compute_80, PTX ISA 7.4) of FAISS 1.8.0's GPU k-selection kernels, extracted unchanged with
+  cuobjdump -xptx libfaiss_avx512.<n>.sm_80.ptx <conda env faiss_1.8.0>/lib/libfaiss_avx512.so
+(the library the paper's FAISS 1.8.0 runs load; libfaiss.so and libfaiss_avx2.so carry byte-identical PTX for
+these 11 files, compared after the 3-line cuobjdump header). The library ships SASS for sm_60..sm_86 only and this
+PTX for compute_80, so on an H200 (sm_90) the driver JIT-compiles exactly this PTX. Files 33-43 hold the 32 float
+blockSelect / blockSelectPair kernels (Dir true/false x 8 k buckets). FAISS is MIT-licensed (LICENSE in
+code/tieemu/faiss_v1.8.0).

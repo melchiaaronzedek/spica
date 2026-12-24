@@ -1,0 +1,10 @@
+# Both output orders. Canonical order alone needs only `pip install .`
+name: spica
+channels: [pytorch, nvidia, conda-forge]
+dependencies:
+  - python=3.12.2
+  - faiss-gpu=1.8.0
+  - cudatoolkit=11.8.0
+  - mkl=2023.1.0
+  - pip
+  - pip: ["torch==2.6.0", "triton==3.2.0", "numpy==1.26.4"]

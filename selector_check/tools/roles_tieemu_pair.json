@@ -1,0 +1,2 @@
+{"tieBlockSelectPair": {"param_roles": {"0": "ptrs", "1": "ptrs", "2": "N", "3": "N", "4": "ptrs", "5": "ptrs", "6": "N", "7": "k"},
+                        "global_roles": {"ptr0": "K", "ptr1": "I", "ptr4": "out", "ptr5": "out"}}}

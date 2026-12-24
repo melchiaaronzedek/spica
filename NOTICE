@@ -1,0 +1,25 @@
+Spica
+Copyright (c) 2026 Kukkala Melchi Aaron Zedek
+Licensed under the MIT License (see LICENSE).
+
+This repository contains third-party material:
+
+1. FAISS 1.8.0 GPU k-selection headers (src/spica/_engine/tieemu/faiss_v1.8.0/)
+   Copyright (c) Facebook, Inc. and its affiliates (Meta Platforms, Inc.).
+   Licensed under the MIT License; the full license text is in tieemu/faiss_v1.8.0/LICENSE.
+   Source: https://github.com/facebookresearch/faiss, tag v1.8.0, directory faiss/gpu/utils/.
+   - 15 headers are copied unmodified; their SHA-256 digests are listed in
+     tieemu/faiss_v1.8.0/VERBATIM.sha256 and equal those of the v1.8.0 release
+     (check: cd src/spica/_engine/tieemu/faiss_v1.8.0/faiss/gpu/utils && sha256sum -c ../../../VERBATIM.sha256).
+   - 4 headers are reduced stubs derived from FAISS 1.8.0 (each says so in its first lines):
+     faiss/impl/FaissAssert.h, faiss/gpu/utils/Tensor.cuh, faiss/gpu/utils/Float16.cuh,
+     faiss/gpu/utils/ConversionOperators.cuh. Only device-side code needed by the selection kernels is kept.
+   tieemu/tieemu.cu and tieemu/tieemu_l2.cu instantiate FAISS's BlockSelect / blockSelectPair code from these
+   headers; the kernel bodies they adapt (blockSelect, blockSelectPair, incrementIndex) are derived from FAISS 1.8.0
+   (faiss/gpu/utils/BlockSelectKernel.cuh, faiss/gpu/impl/L2Select.cu, faiss/gpu/impl/Distance.cu) under the same
+   MIT License.
+
+2. selector_check/ptx/faiss_select holds the PTX of FAISS 1.8.0's selection kernels, extracted from the FAISS
+   1.8.0 GPU package, under the same MIT License.
+
+3. FAISS itself, PyTorch, Triton and NumPy are not included. They are installed from their own distributions.

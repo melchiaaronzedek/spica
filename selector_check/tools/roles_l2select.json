@@ -1,0 +1,2 @@
+{"l2SelectMinK": {"param_roles": {"0": "tensor:in", "1": "tensor:norm", "2": "tensor:outK", "3": "tensor:outV", "4": "k", "5": "K"},
+                  "global_roles": {"ptr0": "K", "ptr1": "K", "ptr2": "out", "ptr3": "out"}}}
