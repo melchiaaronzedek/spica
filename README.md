@@ -1,13 +1,33 @@
 # Spica
 
-Spica searches a collection of vectors on NVIDIA GPUs and returns the top K neighbours in a fixed order. Two vectors can have the same score even when their identifiers differ. The order in which workers merge those vectors can then change the answer. Spica gives callers a choice of how to resolve ties.
+Spica uses NVIDIA tensor cores to accelerate exact nearest-neighbour search. On one H200, the median speed-up over FAISS across eight collections was **24.6× in canonical order** and **13.4× in FAISS compatibility order**. The test used 512 queries for the ten nearest neighbours.
+
+![Speed-up over FAISS on eight collections, from 13.4× to 31.8× in canonical order and 6.6× to 20.8× in compatibility order](docs/speed.svg)
+
+[View the eight measurements](artifact/data/breadth.json) · [Reproduce the results on a CPU](#check-the-paper-results-on-a-cpu) · [Run a search on a GPU](#search-on-a-gpu)
+
+## Search time on multiple GPUs
+
+On eight H200 GPUs, Spica searched **one billion Deep vectors** for the 100 nearest neighbours of 10,000 queries. In canonical order, the batch took **0.706 seconds**, 21.4× faster than sharded FAISS. In compatibility order, Spica was **17.0× faster** than sharded FAISS and reproduced the scores and ordered identifiers from matched FAISS on all 10,000 queries.
+
+| Deep vectors | H200 GPUs | Neighbours | Canonical | Compatibility | Matched FAISS | Sharded FAISS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 billion | 8 | 100 | **706.47 ms** | 893.37 ms | 15,210.11 ms | 15,150.02 ms |
+| 125 million | 16 | 100 | **46.99 ms** | 130.74 ms | 1,034.31 ms | 1,044.96 ms |
+| 125 million | 16 | 1,000 | **231.86 ms** | 512.00 ms | 2,226.35 ms | 3,822.68 ms |
+
+Times cover the full batch of 10,000 queries, including host transfers, with the index already in GPU memory. Matched FAISS runs the same tile searches and the reference merge. Sharded FAISS searches one index per GPU and merges the local answers.
+
+The table uses the paper’s distributed experiments. The Python package runs locally. The [one-billion-vector results](artifact/data/layouts.json), [scaling results](artifact/data/scaling.json) and [timing breakdown](docs/measurements.md) let you check the comparisons without a cluster.
+
+## How Spica saves work
+
+Spica scans the vectors on tensor cores and uses a bound on the score error to discard candidates that cannot reach the top K. It recomputes the remaining scores at the required precision. The bound keeps ties at the cutoff, so the caller can choose how to order them.
 
 | Order | Use it when | Result |
 | --- | --- | --- |
 | Canonical | The same query must give the same bytes across splits | Round the exact score once to float32, then prefer the smaller identifier on ties |
 | Compatibility | Stored results must agree with an existing FAISS index | Reproduce the pinned FAISS 1.8.0 selection order under the [reference conditions](docs/engine.md) |
-
-Spica uses a tensor-core scan to find candidates. A bound on the score error keeps all candidates that can reach the top K, including ties at the boundary. Spica then computes the scores of those candidates at the required precision.
 
 This repository accompanies *Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed*. It contains the search package, a portable reference, static checks of the selector and measurements from the study.
 
@@ -21,6 +41,7 @@ cd spica
 python3 artifact/reference.py
 python3 artifact/test_replay.py
 python3 artifact/replay.py --out reproduced
+python3 artifact/speed.py reproduced/speed.svg
 python3 artifact/plot.py reproduced/scaling.svg
 ```
 

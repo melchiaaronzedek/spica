@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img">
+<title>Speed-up over FAISS on one NVIDIA H200</title>
+<desc>512 queries for ten neighbours. Bars start at zero on the same scale. The median across eight collections is 24.6 times in canonical order and 13.4 times in compatibility order.</desc>
+<rect width="960" height="412" fill="#ffffff" rx="10"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="24" y="36" fill="#172d42" font-size="23" font-weight="700" text-anchor="start">Speed-up over FAISS</text>
+<text x="934" y="35" fill="#455869" font-size="16" font-weight="400" text-anchor="end">1 H200  /  512 queries  /  K = 10</text>
+<text x="24" y="80" fill="#172d42" font-size="16" font-weight="700" text-anchor="start">Collection</text>
+<text x="198" y="80" fill="#006e65" font-size="17" font-weight="700" text-anchor="start">Canonical</text>
+<text x="578" y="80" fill="#3755a5" font-size="17" font-weight="700" text-anchor="start">Compatibility</text>
+<rect x="12" y="89" width="936" height="33" fill="#f1f5f8"/>
+<text x="24" y="111" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">Deep 10M</text>
+<rect x="198" y="97" width="205.217" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="111" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">23.6×</text>
+<rect x="578" y="97" width="146.750" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="111" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">16.9×</text>
+<text x="24" y="144" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">Deep 50M</text>
+<rect x="198" y="130" width="243.938" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="144" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">28.0×</text>
+<rect x="578" y="130" width="180.724" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="144" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">20.8×</text>
+<rect x="12" y="155" width="936" height="33" fill="#f1f5f8"/>
+<text x="24" y="177" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">Deep 100M</text>
+<rect x="198" y="163" width="230.682" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="177" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">26.5×</text>
+<rect x="578" y="163" width="124.402" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="177" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">14.3×</text>
+<text x="24" y="210" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">T2I 50M</text>
+<rect x="198" y="196" width="129.425" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="210" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">14.9×</text>
+<rect x="578" y="196" width="128.207" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="210" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">14.7×</text>
+<rect x="12" y="221" width="936" height="33" fill="#f1f5f8"/>
+<text x="24" y="243" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">LAION 20M</text>
+<rect x="198" y="229" width="120.572" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="243" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">13.9×</text>
+<rect x="578" y="229" width="70.432" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="243" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">8.1×</text>
+<text x="24" y="276" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">DataComp 12.8M</text>
+<rect x="198" y="262" width="116.606" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="276" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">13.4×</text>
+<rect x="578" y="262" width="59.065" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="276" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">6.8×</text>
+<rect x="12" y="287" width="936" height="33" fill="#f1f5f8"/>
+<text x="24" y="309" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">BIGANN 10M</text>
+<rect x="198" y="295" width="222.312" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="309" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">25.6×</text>
+<rect x="578" y="295" width="57.795" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="309" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">6.6×</text>
+<text x="24" y="342" fill="#172d42" font-size="16" font-weight="400" text-anchor="start">BIGANN 50M</text>
+<rect x="198" y="328" width="276.236" height="16" rx="2" fill="#006e65"/>
+<text x="554" y="342" fill="#006e65" font-size="16" font-weight="700" text-anchor="end">31.8×</text>
+<rect x="578" y="328" width="109.083" height="16" rx="2" fill="#3755a5"/>
+<text x="934" y="342" fill="#3755a5" font-size="16" font-weight="700" text-anchor="end">12.5×</text>
+<path d="M 12 358 H 948" stroke="#b7c7d4"/>
+<text x="24" y="389" fill="#172d42" font-size="17" font-weight="700" text-anchor="start">Median</text>
+<text x="554" y="389" fill="#006e65" font-size="20" font-weight="700" text-anchor="end">24.6×</text>
+<text x="934" y="389" fill="#3755a5" font-size="20" font-weight="700" text-anchor="end">13.4×</text>
+</g>
+</svg>

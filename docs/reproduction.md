@@ -11,6 +11,8 @@ sha256sum -c --quiet MANIFEST.sha256
 python3 artifact/reference.py
 python3 artifact/test_replay.py
 python3 artifact/replay.py --out reproduced
+python3 artifact/speed.py reproduced/speed.svg
+cmp docs/speed.svg reproduced/speed.svg
 python3 artifact/plot.py reproduced/scaling.svg
 cmp docs/scaling.svg reproduced/scaling.svg
 ```
@@ -25,7 +27,7 @@ The replay prints the main comparisons and writes nine CSV files. Run it without
 
 | Paper location | Input in [artifact/data](../artifact/data) | What the replay computes |
 | --- | --- | --- |
-| Abstract and Table S10 | `breadth.json` | Median of eight collection speed-ups at K = 10, printed to the terminal |
+| Abstract and Table S10 | `breadth.json` | Median of eight collection speed-ups at K = 10, printed to the terminal and shown with all eight collections in the README chart |
 | Sections 9.2 and 9.5, Tables 4 and S8 | `layouts.json` | Median time for four methods, speed-up against both FAISS baselines and fraction of list entries sent on the billion-vector collections |
 | Section 9.3 | `paired.json` | Same-job Zarc comparisons and number of jobs won |
 | Section 9.4, Table 3 | `ablation.json` | BIGANN 1B with the one-scan path on and off at K = 1,000 |
