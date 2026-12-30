@@ -159,6 +159,8 @@ EMU_PROBE_ROWS = 1          # The first call of a k bucket with ANY delegated ti
 EMU_REPROBE_FACTOR = 8      # a later call with >= this many times the probe's rows (and >= 64) probes again
 EMU_ROWS_PER_PASS = 1024
 AUTO_DISPATCH = os.environ.get("TWINFLAT_AUTO_DISPATCH", "1") == "1"
+ONESCAN = os.environ.get("TWINFLAT_ONESCAN", "auto")   # "auto" = plists.search joins the run-time choice of a
+                                                       # one-GPU index; "off" = r15's one-GPU routes only
                             # dispatch floor -- per (k, mode, log2 nq): the first call warms up (TwinFlat), the second
                             # times TwinFlat and FAISS (TwinFlat's answer returned), later calls use the faster
 TDTR = "off" if NO_FAISS else os.environ.get("TWINFLAT_TDTR", "auto")
@@ -221,6 +223,8 @@ DISPATCH_MARGIN = 0.10      # dispatch floor: FAISS is chosen only if at least t
 DISPATCH_SAMPLES = 2        # dispatch floor: calls that time both paths (after TwinFlat's own choices settled); min each
 DISPATCH_SETTLE_MAX = 4     # dispatch floor: at most this many TwinFlat-only calls wait for TwinFlat's choices to settle
 # dispatch floor key: GpuIndexFlatIP.dispatch_key(k, n) = (k, top-k/threshold, floor(log2 n)); state: dispatch_state()
+DISPATCH_HOLD_MAX = 14      # the decision waits for the trials of TwinFlat's own routes, at most this many calls in all
+ONESCAN_MARGIN = 0.03       # the one-scan builder is chosen only if at least this much faster than the best other route
 HANDOVER_DIRECT = True      # a handed-over call (dispatch floor -> FAISS) runs each shard's FAISS replica directly on
                             # the host queries (no device round trip through TwinFlat); False: bfKnn path of the shards
 ALL_OFF_MARGIN = 0.10       # whole batches switch off only when >= this much slower than rows mode ...
@@ -2630,7 +2634,7 @@ class GpuIndexFlatIP(IndexFlatIP):
         self.last_stats = {}
         self.calibration = None
         self.mode = None
-        self._dispatch = {}; self._thr_dispatch = {}; self._dispatch_t = {}
+        self._dispatch = {}; self._thr_dispatch = {}; self._dispatch_t = {}; self._onescan_t = {}; self._choice = {}
 
     def add(self, x):
         IndexFlatIP.add(self, x)
@@ -2643,7 +2647,7 @@ class GpuIndexFlatIP(IndexFlatIP):
     def _drop(self):
         self._canon = None                                    # canonical-mode searcher (data changed)
         self._shards = None; self._faiss_only = None; self.mode = None; self._dispatch = {}; self._thr_dispatch = {}
-        self._dispatch_t = {}
+        self._dispatch_t = {}; self._onescan_t = {}; self._choice = {}
         torch.cuda.empty_cache() if torch.cuda.is_available() else None
 
     def _faiss_index(self):
@@ -2874,17 +2878,21 @@ class GpuIndexFlatIP(IndexFlatIP):
         dec = self._dispatch.get(key)
         if dec is None:                      # first call: warm-up (Triton autotuning, allocations), not timed
             D, I = self._search_twin(q, k)
+            self._dispatch_t[key] = ([], [])
             if self._twin_settled(k):        # R6: nothing left to settle (e.g. one-tile index): sample next call
-                self._dispatch[key] = "probe"; self._dispatch_t[key] = ([], [])
+                self._dispatch[key] = "probe"
             else:
                 self._dispatch[key] = "settle"
             return D, I
         if dec == "settle":                  # TwinFlat's own per-bucket choices (TDTR probe / trials) still running
+            t0 = time.perf_counter()
             D, I = self._search_twin(q, k)
+            if THRESHOLD is None:            # these calls count as samples too
+                self._dispatch_t[key][0].append(time.perf_counter() - t0)
             nset = self._dispatch_t.get(("settle",) + key, 0) + 1
             self._dispatch_t[("settle",) + key] = nset
             if self._twin_settled(k) or nset >= DISPATCH_SETTLE_MAX:
-                self._dispatch[key] = "probe"; self._dispatch_t[key] = ([], [])
+                self._dispatch[key] = "probe"
             return D, I
         if dec == "faiss":
             t0 = time.perf_counter()
@@ -2896,21 +2904,122 @@ class GpuIndexFlatIP(IndexFlatIP):
                                **self._faiss_call_stats(n, "dispatch")}
             self.stats["queries"] += n; self.stats["searches"] += 1
             return D, I
+        if dec == "onescan":                  # the one-scan list builder was the fastest candidate
+            t0 = time.perf_counter()
+            out = self._search_onescan(q, k)
+            if out is not None:
+                self.last_stats = {"queries": n, "k": k, "path": "onescan (dispatch)", "delegated_rows": 0,
+                                   "dispatch_key": key, "wall_s": time.perf_counter() - t0, **out[2]}
+                self.stats["queries"] += n; self.stats["searches"] += 1
+                self._choice_drift(key, out[0])
+                return out[0], out[1]
+            self._dispatch[key] = "twinflat"  # it cannot serve this call: back to the other route for good
         t0 = time.perf_counter()
         D, I = self._search_twin(q, k)
         t_twin = time.perf_counter() - t0
         if dec == "probe":
-            t0 = time.perf_counter()
-            self._faiss_handover(q, k)                    # timed exactly as a handed-over call would run
-            t_faiss = time.perf_counter() - t0
             tw, tf = self._dispatch_t.setdefault(key, ([], []))
-            tw.append(t_twin); tf.append(t_faiss)
-            if len(tw) >= DISPATCH_SAMPLES:
+            tw.append(t_twin)
+            if len(tf) < DISPATCH_SAMPLES:
+                t0 = time.perf_counter()
+                Df, If, _r = self._faiss_handover(q, k)   # timed exactly as a handed-over call would run
+                tf.append(time.perf_counter() - t0)
+                self._onescan_probe(key, q, k, Df, If)    # r16
+                if len(tf) == DISPATCH_SAMPLES:
+                    self._onescan_release()               # the trials below run with the memory of a normal call
+            # FAISS and the one-scan builder have their samples. The decision waits until TwinFlat's own trial of whole
+            # batches against rows mode is frozen, so TwinFlat is represented by the minimum of its warmed-up routes
+            if len(tf) >= DISPATCH_SAMPLES and (THRESHOLD is not None or self._twin_settled(k) or len(tw) >= DISPATCH_HOLD_MAX):
                 a, b = min(tw), min(tf)
                 self._dispatch[key] = "faiss" if b * (1.0 + DISPATCH_MARGIN) < a else "twinflat"
-                _log(f"dispatch k={k} nq~2^{key[2]}: TwinFlat min {a*1e3:.1f} ms, FAISS min {b*1e3:.1f} ms over "
-                     f"{len(tw)} calls -> {self._dispatch[key]}")
+                ts = self._onescan_t.get(key)
+                if ts and min(ts) * (1.0 + ONESCAN_MARGIN) < (b if self._dispatch[key] == "faiss" else a):
+                    self._dispatch[key] = "onescan"
+                elif self._onescan_t.get(key) is not None:
+                    self._onescan_release()
+                _log(f"dispatch k={k} nq~2^{key[2]}: TwinFlat min {a*1e3:.1f} ms, FAISS min {b*1e3:.1f} ms, one scan "
+                     f"{f'min {min(ts)*1e3:.1f} ms' if ts else 'not used'} over {len(tw)} / {len(tf)} calls -> {self._dispatch[key]}")
+                if ts:
+                    self._choice[key] = {"tie": self._tie_share(D), "drift": 0, "n": self._choice.get(key, {}).get("n", 0)}
+        elif dec == "twinflat":
+            self._choice_drift(key, D)
         return D, I
+
+    # ── r16: the one-scan list builder (plists.py) on a one-GPU index ──
+    def _search_onescan(self, q, k, again=True):
+        """(D, I, stats) of plists.search on the whole index, or None when it cannot run"""
+        from . import plists as _pl
+        sh = self._shards[0]
+        nT = -(-sh.N // sh.tile_cols)
+        try:
+            with torch.cuda.device(sh.dev):
+                q32 = torch.from_numpy(q).to(sh.dev)
+                be = _pl.L2Backend(sys.modules[__name__], self, sh, q32) if self.metric_type == _faiss.METRIC_L2 \
+                    else _pl.IPBackend(sys.modules[__name__], sh, q32)
+                free = max(1 << 30, (free_avail(sh.dev) - (2 << 30)) // (1 if again else 2))   # half the budget at the second try
+                _, D, I, st = _pl.search(be, k, _pl.SoloComm(), [(0, nT)], nT, free)
+                return _d2h(D), _d2h(I), {"onescan": {a: st.get(a) for a in ("batches", "flag", "flag_rows", "kept")}}
+        except (_pl.Unavailable, torch.OutOfMemoryError) as e:
+            if again and isinstance(e, torch.OutOfMemoryError):
+                again = "retry"
+            _log(f"one scan k={k}: {'out of memory, tried once more' if again == 'retry' else 'not used'} ({type(e).__name__}: {str(e)[:120]})")
+            self._onescan_release()
+            if again != "retry":
+                return None
+        # outside the handler, so the tensors of the failed call are free
+        _pl.ws_release(); torch.cuda.empty_cache(); free_reset(sh.dev)
+        return self._search_onescan(q, k, again=False)
+
+    @staticmethod
+    def _tie_share(D):
+        """share of (at most 256, evenly spaced) rows with two equal keys in the answer; None below 64 rows. It is read
+        from the output, so it is the same whichever route answered"""
+        if len(D) < 64 or D.shape[1] < 2:
+            return None
+        d = D[::max(1, len(D) // 256)]
+        return float((d[:, 1:] == d[:, :-1]).any(1).mean())
+
+    def _choice_drift(self, key, D):
+        """a frozen choice between the one-scan builder and the other route is timed again when the tie share of
+        ROUTE_RETRIAL_CALLS calls in a row is ROUTE_RETRIAL_TIE away from the share at the decision (at most
+        ROUTE_RETRIAL_MAX times per class). Speed only: every route returns the same bytes"""
+        c = self._choice.get(key)
+        if c is None or c["n"] >= ROUTE_RETRIAL_MAX:
+            return
+        t = self._tie_share(D)
+        if t is None or c["tie"] is None:
+            return
+        c["drift"] = c["drift"] + 1 if abs(t - c["tie"]) >= ROUTE_RETRIAL_TIE else 0
+        if c["drift"] >= ROUTE_RETRIAL_CALLS:
+            _log(f"dispatch k={key[0]} nq~2^{key[2]}: tie share {t:.2f} (was {c['tie']:.2f}): timed again")
+            c["n"] += 1; c["drift"] = 0
+            self._dispatch[key] = "probe"; self._dispatch_t[key] = ([], []); self._onescan_t.pop(key, None)
+
+    def _onescan_release(self):
+        """its memory between calls goes back unless a call class of this index uses it"""
+        if "onescan" not in self._dispatch.values():
+            from . import plists as _pl
+            _pl.ws_release()
+
+    def _onescan_probe(self, key, q, k, Df, If):
+        """time one call of the one-scan builder next to FAISS and the other route; its first call of a class is a warm-up.
+        FAISS's answer is at hand, so the bytes are compared, and a difference turns the builder off for the class"""
+        if (ONESCAN != "auto" or TIE_ORDER != "faiss" or THRESHOLD is not None or PROFILE or not self._shards
+                or len(self._shards) != 1 or self._shards[0].N < 2 * self._shards[0].tile_cols):
+            return
+        ts = self._onescan_t.get(key, [])
+        if ts is None:
+            return
+        for _ in range(1 if ts else 2):
+            t0 = time.perf_counter()
+            out = self._search_onescan(q, k)
+            t1 = time.perf_counter() - t0
+            if out is None or out[0].tobytes() != Df.tobytes() or out[1].tobytes() != If.tobytes():
+                if out is not None:
+                    _log(f"one scan k={k}: bytes differ from FAISS: off")
+                self._onescan_t[key] = None
+                return
+        self._onescan_t[key] = ts + [t1]
 
     def _acc_paths(self, st):
         """R6: add a call's path counters to index.stats (rows_by_path, faiss_rows_by_reason and the row counts)"""
@@ -3221,6 +3330,11 @@ class GpuIndexFlatIP(IndexFlatIP):
             if choice == "tdtr" and key not in sh.tdtr_verified and last > 0:
                 return False                         # first-use verification inconclusive: retried next call
             if sh.all_state.get(key) in ("warm", "trial", "trial_rows"):
+                return False
+            # tied rows and no state yet. The call that probed TDTR (or re-opened the trial) leaves no rows-mode sample;
+            # the next call starts the trial of whole batches against rows mode
+            if (choice == "tdtr" and last > 0 and sh.all_state.get(key) is None and ROUTE_TRIALS == "on" and TDTR_ALL == "auto"
+                    and THRESHOLD is None and TIE_ORDER == "faiss" and not PROFILE):
                 return False
         return True
 

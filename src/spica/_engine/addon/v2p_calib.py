@@ -640,6 +640,7 @@ def g16_tile_shapes(mod, shard, k=64):
 
 # ---- (d) (port of 's v10_calib (d)): the plain pass A (no TMA) ------------------------------------------------------------------
 _PCACHE = {}
+PLAIN_WIDTHS = (256, 128, 64, 32, 16)      # every width the one-scan builder (plists.IPBackend) can launch on a plain shard
 
 
 class _PlainKernels:
@@ -685,7 +686,7 @@ def probe_plain_shard(mod, shard):
     t0 = time.perf_counter()
     xsrc = getattr(shard, "xsrc", None)
     xf32 = bool(xsrc is not None and xsrc.dtype == torch.float32)
-    bns = tuple(b for b in FC.block_widths(mod, shard.N) if b >= 16)
+    bns = tuple(sorted({b for b in FC.block_widths(mod, shard.N) if b >= 16} | set(PLAIN_WIDTHS), reverse=True))
     cfgs = {int(bn): fk.plain_cfg(shard.DP, bn) for bn in bns}
     key = (torch.cuda.get_device_name(shard.dev), shard.DP, xf32, bns, str(sorted(cfgs.items())),
            str(fk.FB_CONFIGS), torch.__version__, triton.__version__)

@@ -13,7 +13,7 @@ import os as _os
 import sys as _sys
 import threading as _threading
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Index", "load", "has_compat", "__version__"]
 
 _os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")      # read by cuBLAS when CUDA starts: fixed split of its work

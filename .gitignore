@@ -5,3 +5,8 @@ dist/
 *.egg-info/
 selector_check/out/
 selector_check/ptx/tieemu_*.ptx
+selector_check/tools/out/
+.pytest_cache/
+reproduced/
+.venv/
+check.json

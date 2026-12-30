@@ -17,7 +17,7 @@ import os
 import sys
 
 PINS = {
-    "addon/v2p_calib.py": "327840c5ec2e381275f8f7d793988157",
+    "addon/v2p_calib.py": "d1324484e07a492fe3952239d6c90b1d",
     "probes/a1probe.py": "2d3e05b3e4dbfba48ace29ec9318297b",
     "probes/calib_probe.py": "fc7868c376a3ec7be96b773c01f0e1bb",
     "probes/emu_probe.py": "3dee9578079b2a3266b679e83d1fe8c2",

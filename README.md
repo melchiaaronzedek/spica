@@ -1,106 +1,67 @@
 # Spica
 
-Spica is an exact top-K search engine for NVIDIA GPUs. It compares every query with every vector, like
-`faiss.IndexFlatIP` and `faiss.IndexFlatL2`, and returns its results in a fixed order.
+Spica searches a collection of vectors on NVIDIA GPUs and returns the top K neighbours in a fixed order. Two vectors can have the same score even when their identifiers differ. The order in which workers merge those vectors can then change the answer. Spica gives callers a choice of how to resolve ties.
 
-**Canonical order** is the default. It rounds the exact score once to float32 and breaks ties by the smaller identifier.
-The result depends on the vectors, the queries and K alone, so the bytes are the same for any batch size, any split over
-GPUs and any supported GPU model.
+| Order | Use it when | Result |
+| --- | --- | --- |
+| Canonical | The same query must give the same bytes across splits | Round the exact score once to float32, then prefer the smaller identifier on ties |
+| Compatibility | Stored results must agree with an existing FAISS index | Reproduce the pinned FAISS 1.8.0 selection order under the [reference conditions](docs/engine.md) |
 
-**Compatibility order** returns the bytes of FAISS 1.8.0 on the same GPU. It needs that FAISS build.
+Spica uses a tensor-core scan to find candidates. A bound on the score error keeps all candidates that can reach the top K, including ties at the boundary. Spica then computes the scores of those candidates at the required precision.
 
-Most of the arithmetic runs in fp16 on the tensor cores. A proven error margin decides which vectors can still reach the
-top K, and only these are scored again exactly.
+This repository accompanies *Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed*. It contains the search package, a portable reference, static checks of the selector and measurements from the study.
 
-## Install
+## Check the paper results on a CPU
 
-You need Linux, an NVIDIA GPU of the Hopper (H100, H200) or Ampere (RTX A6000) generation and Python 3.10 to 3.12.
+Use Python 3.10 or later. These commands need only the standard library and read the measurements in this checkout.
 
-For canonical order, pip is enough:
-
-```
-git clone <this repository> spica && cd spica
-pip install .
-```
-
-For both orders, use conda for FAISS and install the repository in place, because the CUDA libraries of compatibility
-order are not part of the pip package:
-
-```
-conda env create -f environment.yml
-conda activate spica
-pip install --no-deps -e .
+```bash
+git clone https://github.com/melchiaaronzedek/spica.git
+cd spica
+python3 artifact/reference.py
+python3 artifact/test_replay.py
+python3 artifact/replay.py --out reproduced
+python3 artifact/plot.py reproduced/scaling.svg
 ```
 
-## Use
+The [reproduction guide](docs/reproduction.md) maps the nine CSV files to the paper and explains how to verify the numbers. The first example shows why rounding can change which neighbour wins. The [measurement notes](docs/measurements.md) explain the two FAISS baselines, the large-K timings and the comparison with Sirius.
+
+![Time for 10,000 Deep queries at K = 100 and 1,000, with 125 million vectors total or 41.7 million per GPU](docs/scaling.svg)
+
+## Search on a GPU
+
+Use Linux with Python 3.10 to 3.12. The canonical package pins PyTorch 2.6.0 and Triton 3.2.0. Install it in a fresh environment.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python examples/quickstart.py
+```
+
+The example below puts two identical vectors on opposite sides of another vector. The inner products tie, so canonical order returns identifiers 0 and 2.
 
 ```python
+import numpy as np
 import spica
 
-index = spica.Index(d, metric="ip")     # or metric="l2" for squared Euclidean distance
-index.add(x)                            # float32 array of shape (n, d), any number of calls
-D, I = index.search(q, k)               # scores and identifiers, best first
+x = np.array([[1, 0], [0, 1], [1, 0]], dtype=np.float32)
+q = np.array([[1, 0]], dtype=np.float32)
+index = spica.Index(2, metric="ip")
+index.add(x)
+scores, ids = index.search(q, 2)
+assert ids.tolist() == [[0, 2]]
+assert scores.tolist() == [[1.0, 1.0]]
 ```
 
-`spica.Index(d, gpus=[0, 1])` splits the vectors over two GPUs and returns the same bytes. `spica.Index(d, order="compat")`
-selects compatibility order.
+Use `metric="l2"` for squared Euclidean distance. The first search compiles kernels and tests the arithmetic conditions on the GPU. The [engine guide](docs/engine.md) covers compatibility mode, multiple GPUs, memory use and installation checks.
 
-The first search of an index compiles kernels and runs probes that check the error margin on your GPU. This takes from ten
-seconds to a few minutes. If a probe fails, Spica answers with a slower fp64 search that gives the same result.
-`index.last_stats` shows which path answered.
+## What the release covers
 
-`spica.load("compat")` returns the engine with the interface of the faiss module, for programs that already use FAISS:
+The Python interface supports canonical search on one or more local GPUs and compatibility search on one GPU. It packages the search engine from the scaling study with local import and library handling. The multi-node measurements come from a separate distributed harness. The repository includes the measurements and analysis for those experiments. It omits cluster launchers, the distributed harness and the original vector collections.
 
-```python
-faiss = spica.load("compat")
-index = faiss.index_cpu_to_all_gpus(faiss.IndexFlatIP(d), ngpu=1)
-```
+- [Run the selector checks](docs/engine.md#selector-checks) with a CPU and the CUDA 12.4 compiler.
+- [Inspect the measured results](artifact/data) or [read the analysis](artifact/replay.py).
+- [Cite the software](CITATION.cff). The [MIT license](LICENSE) and [third-party notices](NOTICE) cover the implementation and its dependencies as described there.
 
-## Check your installation
-
-```
-spica-check                    # one GPU
-spica-check --gpus 0,1         # the same data split over two GPUs
-```
-
-The program compares canonical order with `canon_portable.py`, a separate program in plain PyTorch, and compatibility
-order with FAISS if it is installed. It uses random data in which one row in ten is an exact duplicate, or your own files
-with `--x` and `--q`. It prints `EQUAL` or `DIFFER` for each configuration.
-
-The tests run with `pytest`. Those that need a GPU are skipped without one.
-
-## Limits
-
-- Inputs are converted to float32. Rows with NaN or infinite entries are outside both contracts, and
-  `last_stats` counts them.
-- Fast squared L2 needs integers from 0 to 255 and at most 128 dimensions. Other data take the certified fp16 path, or
-  the fp64 path if that one cannot run.
-- The package pins `torch==2.6.0` and `triton==3.2.0`, the versions it was tested with.
-- The index keeps an fp32 and an fp16 copy of the vectors on the GPU, 6 bytes per element.
-
-## The selector check
-
-`bash selector_check/run_all.sh` repeats the static check of the 56 selection and merge kernels that compatibility order
-relies on. It runs on the CPU, takes the CUDA 12.4 compiler from `CUDA_HOME` and writes its reports to
-`selector_check/out`. `python3 tools/summary.py`, run inside `selector_check`, prints the counts. The four `FAIL` lines
-in `out/h3_check.txt` belong to FAISS's kernels for K=1, which also compare identifiers.
-
-## Contents
-
-| Folder | Content |
-|---|---|
-| `src/spica` | the Python package, the check program and the reference program |
-| `src/spica/_engine/twinflat` | the search engine, under its working name |
-| `src/spica/_engine/addon`, `probes`, `theory` | the start-up probes and the error bounds |
-| `src/spica/_engine/tieemu`, `faissprops` | compatibility order: emulator of FAISS's selection, with FAISS's headers |
-| `selector_check` | the static check of the selection kernels |
-| `tests`, `examples` | tests and a short example |
-
-`environment.yml` creates the environment for both orders. To rebuild the CUDA libraries, or to build them for another
-GPU, set `CUDA_HOME` and run `tieemu/build.sh`, `tieemu/build_l2.sh` and `twinflat/build_tdtr.sh` in `src/spica/_engine`.
-On Ampere, set `TIEEMU_ARCH=86` and `TDTR_ARCH=86`. The engine checks the MD5 digests in `twinflat/_pins.py` when it
-loads, so a rebuilt library needs its new digest there. `MANIFEST.sha256` lists the digest of all files.
-
-## Licence
-
-MIT, see `LICENSE`. `NOTICE` lists the parts that come from FAISS.
+Spica 0.1.1 corresponds to engine snapshot `e03d95087a23634d`. See the [release notes](CHANGELOG.md) for the differences between the packaged code and the experiments.

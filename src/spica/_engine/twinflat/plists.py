@@ -163,8 +163,8 @@ class IPBackend:
             why = "shard not verified for TDTR"
         elif T.BOUND != "aposteriori" or T.MARGIN is not None:
             why = "non-default bound setting"
-        elif sh._topk_kernel() != "fused" or sh._fa_plain_on():
-            why = "fused TMA kernels not available"
+        elif sh._topk_kernel() != "fused":
+            why = "fused kernels not available"
         elif not sh.height_ok(len(q32)):
             why = "partial query tile of this height is not verified"
         else:
@@ -194,6 +194,8 @@ class IPBackend:
 
     def blockmax(self, c0, w, BN):
         X = self._x(c0, w)
+        if self.sh._fa_plain_on():                   # GPUs without TMA (Ampere): the plain pass A, probed at these widths
+            return _fk.block_max_plain(self.q, X, w, BN)
         if _fk.FA_IMPL == "tma" and _fk.tma_ok(self.q, X, BN) and (BN == 256 or _fk.xs_ok(self.q.shape[1], BN)):
             return _fk.block_max_tma(self.q, X, w, BN)
         if _fk.FA_IMPL == "tma" and BN < 256 and _fk.tma_ok(self.q, X, 256):    # maxima of 256 / BN sub-blocks per tile

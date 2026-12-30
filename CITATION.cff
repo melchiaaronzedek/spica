@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it."
 title: "Spica: exact top-K search on GPUs with a fixed output order"
 type: software
-version: 0.1.0
+version: 0.1.1
 license: MIT
 authors:
   - given-names: Kukkala Melchi Aaron
     family-names: Zedek
+repository-code: "https://github.com/melchiaaronzedek/spica"

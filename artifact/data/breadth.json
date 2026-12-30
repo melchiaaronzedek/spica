@@ -1,0 +1,34 @@
+{
+ "Deep 10M": {
+  "canon_vs_faiss": 23.588197133941836,
+  "compat_vs_faiss": 16.867790658168747
+ },
+ "Deep 50M": {
+  "canon_vs_faiss": 28.038856358644555,
+  "compat_vs_faiss": 20.772895341753497
+ },
+ "Deep 100M": {
+  "canon_vs_faiss": 26.51514246879527,
+  "compat_vs_faiss": 14.29907990481039
+ },
+ "T2I 50M": {
+  "canon_vs_faiss": 14.876486350019022,
+  "compat_vs_faiss": 14.736399031623097
+ },
+ "LAION 20M": {
+  "canon_vs_faiss": 13.858793812123537,
+  "compat_vs_faiss": 8.095674625727908
+ },
+ "DataComp 12.8M": {
+  "canon_vs_faiss": 13.403019987962578,
+  "compat_vs_faiss": 6.78910633202304
+ },
+ "BIGANN 10M": {
+  "canon_vs_faiss": 25.553078332319323,
+  "compat_vs_faiss": 6.643114414505252
+ },
+ "BIGANN 50M": {
+  "canon_vs_faiss": 31.751281796192487,
+  "compat_vs_faiss": 12.538253796319978
+ }
+}

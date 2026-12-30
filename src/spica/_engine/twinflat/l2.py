@@ -176,6 +176,15 @@ def _load_tieemu_l2_cached():
     return _TIEEMU_L2_PAIR[0]
 
 
+def _il2_make_room(dev):
+    """the workspace that the one-scan builder keeps between calls, and the blocks torch holds unused, go back to
+    the driver. Memory only: no route and no byte depends on it"""
+    from . import plists as _pl
+    _pl.ws_release()
+    torch.cuda.empty_cache()
+    _tf.free_reset(dev)
+
+
 class _ShardL2(_tf._Shard):
     """one full copy of the index on one GPU, squared L2"""
 
@@ -412,6 +421,8 @@ class _ShardL2(_tf._Shard):
             else:
                 need = (-(-self.N // 8) * 8) * (self.d + 4)
                 if T.free_avail(self.dev) < need + T.RESERVE:
+                    _il2_make_room(self.dev)              # r20
+                if T.free_avail(self.dev) < need + T.RESERVE:
                     why = f"no room for the int8 copy ({need / 2**30:.1f} GiB)"
             if why is not None:
                 self._il2 = False
@@ -421,7 +432,13 @@ class _ShardL2(_tf._Shard):
                 return None
             t0 = time.perf_counter()
             try:
-                self._il2 = _il2.IntL2Tiles(self.X32, self.tile_cols, T.IL2_BW)
+                try:
+                    self._il2 = _il2.IntL2Tiles(self.X32, self.tile_cols, T.IL2_BW)
+                except torch.OutOfMemoryError:
+                    self._il2 = None
+                if self._il2 is None:                     # once more without the idle memory of the one-scan builder
+                    _il2_make_room(self.dev)
+                    self._il2 = _il2.IntL2Tiles(self.X32, self.tile_cols, T.IL2_BW)
             except Exception as e:  # noqa: BLE001
                 # the room test above reads a cached value and does not count the int32
                 # temporaries of the build (3 x 2^22 x d x 4 B per chunk); out of memory here means "no il2" (the v9
