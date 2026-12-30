@@ -1,0 +1,7 @@
+	Dense rate	Roundoff	$E_{\rm in}$ relative	Underflow
+Screen	(TFLOP/s)	$u_\ell$	to fp16	term $\lambda$
+TF32	494	$2^{-11}$	1×	yes
+fp16	989	$2^{-11}$	1×	no
+bf16	989	$2^{-8}$	8×	yes
+fp8 (E4M3)	1,979	$2^{-4}$	128×	no
+int8	1,979	by scale	by scale	no

@@ -1,0 +1,85 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.92]
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{ink2}{HTML}{4A4A4A}
+\definecolor{rule}{HTML}{333333}
+\definecolor{fillg}{HTML}{EDEDED}
+\definecolor{acc}{HTML}{2F6DB5}
+\definecolor{acct}{HTML}{D6E6F5}
+\definecolor{sec}{HTML}{B8322A}
+\definecolor{sect}{HTML}{F7D4D0}
+\definecolor{cgpu}{HTML}{D6E6F5}
+\definecolor{cmerge}{HTML}{FBE3B9}
+\definecolor{cok}{HTML}{D9EDD3}
+\definecolor{cbad}{HTML}{F7D4D0}
+\definecolor{cgrey}{HTML}{EDEDED}
+\tikzset{blk/.style={draw=rule, line width=0.7pt, rounded corners=2pt},
+         stepno/.style={circle, fill=ink, text=white, inner sep=0pt, minimum size=3.4mm, font=\bfseries\fontsize{6.5}{7}\selectfont}}
+\tikzset{every picture/.style={line width=0.5pt, font=\fontsize{8}{9.6}\selectfont, >={Stealth[length=4pt,width=3pt]}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west, align=left] at (0,0) {\textbf{FAISS}\\[-1pt]{\color{ink2}1 GPU}};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (2.55,0) {$T_{1}$};
+\node[blk, fill=cgpu, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (3.29,0) {$T_{2}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (4.029999999999999,0) {$T_{3}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (4.77,0) {$T_{4}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (5.51,0) {$T_{5}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (6.25,0) {$T_{6}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (6.989999999999999,0) {$T_{7}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (7.7299999999999995,0) {$T_{8}$};
+\node[blk, fill=cmerge, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (8.469999999999999,0) {$T_{9}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (9.21,0) {$T_{10}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (9.95,0) {$T_{11}$};
+\node[blk, fill=white, minimum width=0.66cm, minimum height=0.42cm, inner sep=0pt, anchor=west] at (10.690000000000001,0) {$T_{12}$};
+\node[anchor=west, text=ink2] at (2.4499999999999997,0.44) {Index of 12 tiles, equal scores in $T_2$ and $T_9$};
+\node[anchor=west, text=ink2] at (13.97,0.44) {Ranks 1 to 4};
+\draw[->, ink, line width=0.7pt] (11.4,0) -- (11.71,0);
+\node[blk, fill=white, minimum width=1.9cm, minimum height=0.5cm, align=center, anchor=west] at (11.75,0) {Merge};
+\draw[->, ink, line width=0.7pt] (13.69,0) -- (14.030000000000001,0);
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.07,0) {$T_5$};
+\node[draw=rule, line width=0.6pt, fill=cgpu, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.69,0) {$T_2$};
+\node[draw=rule, line width=0.6pt, fill=cmerge, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.31,0) {$T_9$};
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.93,0) {$T_7$};
+\node[anchor=west, align=left] at (0,-0.98) {\textbf{Spica}\\[-1pt]{\color{ink2}2 GPUs}};
+\node[blk, fill=cgrey, minimum width=4.359999999999999cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (2.55,-0.98) {GPU 1\\[-1pt]\textcolor{ink2}{$T_{1}$ to $T_{6}$}};
+\node[blk, fill=cgrey, minimum width=4.36cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (6.989999999999999,-0.98) {GPU 2\\[-1pt]\textcolor{ink2}{$T_{7}$ to $T_{12}$}};
+\draw[->, ink, line width=0.7pt] (11.4,-0.98) -- (11.71,-0.98);
+\node[blk, fill=white, minimum width=1.9cm, minimum height=0.74cm, align=center, anchor=west] at (11.75,-0.98) {Merge\\[-1pt]\textcolor{ink2}{ties by tile}};
+\draw[->, ink, line width=0.7pt] (13.69,-0.98) -- (14.030000000000001,-0.98);
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.07,-0.98) {$T_5$};
+\node[draw=rule, line width=0.6pt, fill=cgpu, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.69,-0.98) {$T_2$};
+\node[draw=rule, line width=0.6pt, fill=cmerge, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.31,-0.98) {$T_9$};
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.93,-0.98) {$T_7$};
+\node[anchor=west, align=left] at (0,-1.92) {\textbf{Spica}\\[-1pt]{\color{ink2}3 GPUs}};
+\node[blk, fill=cgrey, minimum width=2.88cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (2.55,-1.92) {GPU 1\\[-1pt]\textcolor{ink2}{$T_{1}$ to $T_{4}$}};
+\node[blk, fill=cgrey, minimum width=2.879999999999999cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (5.51,-1.92) {GPU 2\\[-1pt]\textcolor{ink2}{$T_{5}$ to $T_{8}$}};
+\node[blk, fill=cgrey, minimum width=2.880000000000001cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (8.469999999999999,-1.92) {GPU 3\\[-1pt]\textcolor{ink2}{$T_{9}$ to $T_{12}$}};
+\draw[->, ink, line width=0.7pt] (11.4,-1.92) -- (11.71,-1.92);
+\node[blk, fill=white, minimum width=1.9cm, minimum height=0.74cm, align=center, anchor=west] at (11.75,-1.92) {Merge\\[-1pt]\textcolor{ink2}{ties by tile}};
+\draw[->, ink, line width=0.7pt] (13.69,-1.92) -- (14.030000000000001,-1.92);
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.07,-1.92) {$T_5$};
+\node[draw=rule, line width=0.6pt, fill=cgpu, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.69,-1.92) {$T_2$};
+\node[draw=rule, line width=0.6pt, fill=cmerge, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.31,-1.92) {$T_9$};
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.93,-1.92) {$T_7$};
+\node[anchor=west, align=left] at (0,-3.02) {\textbf{Sharded FAISS}\\[-1pt]{\color{ink2}3 GPUs}};
+\node[blk, fill=cgrey, minimum width=2.88cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (2.55,-3.02) {Shard 1\\[-1pt]\textcolor{ink2}{$T_{1}$ to $T_{4}$}};
+\node[blk, fill=cgrey, minimum width=2.879999999999999cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (5.51,-3.02) {Shard 2\\[-1pt]\textcolor{ink2}{$T_{5}$ to $T_{8}$}};
+\node[blk, fill=cgrey, minimum width=2.880000000000001cm, minimum height=0.74cm, inner sep=1pt, anchor=west, align=center] at (8.469999999999999,-3.02) {Shard 3\\[-1pt]\textcolor{ink2}{$T_{9}$ to $T_{12}$}};
+\draw[->, ink, line width=0.7pt] (11.4,-3.02) -- (11.71,-3.02);
+\node[blk, fill=white, minimum width=1.9cm, minimum height=0.74cm, align=center, anchor=west] at (11.75,-3.02) {Merge\\[-1pt]\textcolor{ink2}{varies by split}};
+\draw[->, ink, line width=0.7pt] (13.69,-3.02) -- (14.030000000000001,-3.02);
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.07,-3.02) {$T_5$};
+\node[draw=rule, line width=0.6pt, fill=cmerge, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (14.69,-3.02) {$T_9$};
+\node[draw=rule, line width=0.6pt, fill=cgpu, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.31,-3.02) {$T_2$};
+\node[draw=rule, line width=0.6pt, fill=white, minimum width=0.62cm, minimum height=0.5cm, inner sep=0pt, anchor=west] at (15.93,-3.02) {$T_7$};
+\draw[ink] (16.650000000000002,0) -- (16.770000000000003,0) -- (16.770000000000003,-1.92) -- (16.650000000000002,-1.92); \draw[ink] (16.650000000000002,-0.98) -- (16.770000000000003,-0.98);
+\node[anchor=west, align=left] at (16.790000000000003,-0.96) {same\\[-1pt]bytes};
+\node[anchor=west, align=left, text=sec] at (16.67,-3.02) {tie order\\[-1pt]changed};
+\draw[rule, line width=0.3pt, dash pattern=on 1.5pt off 1.5pt] (0,-2.4699999999999998) -- (16.55,-2.4699999999999998);
+\end{tikzpicture}
+\end{document}

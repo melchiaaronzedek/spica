@@ -138,7 +138,8 @@ def additional():
         pred = r["prediction_ms"]
         check(obs.keys() == pred.keys() and r["choice"] in obs, "Precision grid mismatch")
         errors.extend(abs(pred[k] / t - 1) for k, t in obs.items())
-        precision.append(dict(dataset=r["dataset"], k=r["k"], choice=r["choice"],
+        precision.append(dict(dataset=r["dataset"], queries=r["queries"], vectors=r["vectors"],
+                              dimensions=r["dimensions"], k=r["k"], choice=r["choice"],
                               fastest=min(obs, key=obs.get), gain=obs["fp16"] / obs[r["choice"]]))
     wins = sum(r["choice"] == r["fastest"] for r in precision)
     print(f"Precision model {wins}/{len(precision)} fastest, median absolute relative error {median(errors):.1%}")

@@ -1,0 +1,8 @@
+	H200
+Set	Run to run	Shards	A6000	RTX 3060	P100
+Deep 2M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark
+BIGANN 2M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark
+T2I 2M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark
+Deep 10M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark
+BIGANN 10M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark
+T2I 10M	\checkmark	\checkmark	\checkmark	\checkmark	\checkmark

@@ -1,0 +1,14 @@
+Part	Workload	On	Off	Off/On
+Time per call
+Tensor cores	Deep 10M, K=10	3.73 ms	67.1 ms	18×
+CUDA graph	Deep 10M, K=100	12.5 ms	15.6 ms	1.2×
+One scan, 8 GPUs	BIGANN 1B, K=100	0.748 s	4.10 s	5.5×
+One scan, 8 GPUs	BIGANN 1B, K=1000	1.51 s	10.4 s	6.9×
+Stored kernels, probes	Deep 10M, first call	6.1 s	72.0 s	12×
+Slow calls out of 900
+Device-query cache	Deep 10M, K=100	0	76
+Device-query cache	DataComp, K=100	0	125
+Device-query cache	BIGANN 10M, K=1000	0	14
+Rows of 25,908 that miss a neighbour
+Margin (off: zero)	30 validation sets	0	1,372
+Cut (off: top $8K$)	30 validation sets	0	369

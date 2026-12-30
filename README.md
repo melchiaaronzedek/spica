@@ -4,7 +4,7 @@ Spica uses NVIDIA tensor cores to accelerate exact nearest-neighbour search. On 
 
 ![Speed-up over FAISS on eight collections, from 13.4× to 31.8× in canonical order and 6.6× to 20.8× in compatibility order](docs/speed.svg)
 
-[View the eight measurements](artifact/data/breadth.json) · [Reproduce the results on a CPU](#check-the-paper-results-on-a-cpu) · [Run a search on a GPU](#search-on-a-gpu)
+[Use the Python library](docs/library.md) · [Reproduce the paper](docs/reviewer.md) · [Run distributed search](docs/distributed.md) · [View all eight measurements](artifact/data/breadth.json)
 
 ## Search time on multiple GPUs
 
@@ -18,7 +18,7 @@ On eight H200 GPUs, Spica searched **one billion Deep vectors** for the 100 near
 
 Times cover the full batch of 10,000 queries, including host transfers, with the index already in GPU memory. Matched FAISS runs the same tile searches and the reference merge. Sharded FAISS searches one index per GPU and merges the local answers.
 
-The table uses the paper’s distributed experiments. The Python package runs locally. The [one-billion-vector results](artifact/data/layouts.json), [scaling results](artifact/data/scaling.json) and [timing breakdown](docs/measurements.md) let you check the comparisons without a cluster.
+The [distributed driver](experiments/distributed.py) uses one process per GPU. The Python library also runs on a single machine. The [one-billion-vector results](artifact/data/layouts.json), [scaling results](artifact/data/scaling.json) and [timing breakdown](docs/measurements.md) let you check the comparisons without a cluster.
 
 ## How Spica saves work
 
@@ -29,7 +29,7 @@ Spica scans the vectors on tensor cores and uses a bound on the score error to d
 | Canonical | The same query must give the same bytes across splits | Round the exact score once to float32, then prefer the smaller identifier on ties |
 | Compatibility | Stored results must agree with an existing FAISS index | Reproduce the pinned FAISS 1.8.0 selection order under the [reference conditions](docs/engine.md) |
 
-This repository accompanies *Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed*. It contains the search package, a portable reference, static checks of the selector and measurements from the study.
+This repository accompanies *Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed*. The [reviewer guide](docs/reviewer.md) maps the experiments to all 14 figures and 19 tables, with separate instructions for checking archived results and running new searches.
 
 ## Check the paper results on a CPU
 
@@ -38,14 +38,10 @@ Use Python 3.10 or later. These commands need only the standard library and read
 ```bash
 git clone https://github.com/melchiaaronzedek/spica.git
 cd spica
-python3 artifact/reference.py
-python3 artifact/test_replay.py
-python3 artifact/replay.py --out reproduced
-python3 artifact/speed.py reproduced/speed.svg
-python3 artifact/plot.py reproduced/scaling.svg
+python3 artifact/review.py
 ```
 
-The [reproduction guide](docs/reproduction.md) maps the nine CSV files to the paper and explains how to verify the numbers. The first example shows why rounding can change which neighbour wins. The [measurement notes](docs/measurements.md) explain the two FAISS baselines, the large-K timings and the comparison with Sirius.
+This command verifies the files and writes 15 CSVs and two charts under `reproduced/`. Look for **49 of 51** correct precision choices and **72 of 72** recovery trials with identical answers. The [reviewer guide](docs/reviewer.md) explains how to recompute the cost model, draw the paper figures and check new results against the independent oracle. The [measurement notes](docs/measurements.md) explain the two FAISS baselines, the large-K timings and the comparison with Sirius.
 
 ![Time for 10,000 Deep queries at K = 100 and 1,000, with 125 million vectors total or 41.7 million per GPU](docs/scaling.svg)
 
@@ -75,11 +71,11 @@ assert ids.tolist() == [[0, 2]]
 assert scores.tolist() == [[1.0, 1.0]]
 ```
 
-Use `metric="l2"` for squared Euclidean distance. The first search compiles kernels and tests the arithmetic conditions on the GPU. The [engine guide](docs/engine.md) covers compatibility mode, multiple GPUs, memory use and installation checks.
+Use `metric="l2"` for squared Euclidean distance. To search your own arrays, time a batch or add new vectors, follow the [library examples](docs/library.md). The first search compiles kernels and tests the arithmetic conditions on the GPU. The [engine guide](docs/engine.md) covers compatibility mode, multiple GPUs, memory use and installation checks.
 
 ## What the release covers
 
-The Python interface supports canonical search on one or more local GPUs and compatibility search on one GPU. It packages the search engine from the scaling study with local import and library handling. The multi-node measurements come from a separate distributed harness. The repository includes the measurements and analysis for those experiments. It omits cluster launchers, the distributed harness and the original vector collections.
+The Python interface supports canonical search on one or more local GPUs and compatibility search on one GPU. It packages the search engine from the scaling study with local import and library handling. The checkout adds [torchrun experiments](docs/distributed.md) for both orders and FAISS, plus [drivers for recovery, appends and precision](docs/experiments.md). The wheel contains the canonical library. Supply your own vector collections and third-party baselines for fresh measurements. The archived timings and validation counts support offline review without those dependencies.
 
 - [Run the selector checks](docs/engine.md#selector-checks) with a CPU and the CUDA 12.4 compiler.
 - [Inspect the measured results](artifact/data) or [read the analysis](artifact/replay.py).

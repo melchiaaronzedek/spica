@@ -1,0 +1,7 @@
+Collection	Vectors	$N$	$d$	Metric	Tied rows
+Deep	image	10M--1B	96	IP	0--1
+Text2Image (T2I)	image	50M	200	IP	0
+LAION-400M	CLIP	20M	512	IP	74
+DataComp	CLIP	12.8M	512	IP	58
+BIGANN	SIFT	10M--1B	128	L2	$\le3$
+SIFT1M	SIFT	1M	128	L2	72

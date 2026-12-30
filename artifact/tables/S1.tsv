@@ -1,0 +1,18 @@
+Symbol	Meaning
+$n$, $N$, $d$	Queries per call, database vectors (columns), dimension
+$K$	Neighbours returned per query (row)
+$q$, $x_j$	A query and database column $j$
+$s_j$	Key of column $j$, its score in the reference precision
+$\widehat s_j$	Low-precision (screen) score of column $j$
+$s_{(K)}$, $s^\star$	The row's $K$-th largest key
+$M$, $\mu_b$	Number of blocks, approximate maximum of block $b$
+$\tau$, $\theta$	$K$-th largest block maximum, the certified cut of Eq. \eqref{M-eq:cut}
+$\varepsilon$	Certified margin between screen and reference keys, Eq. \eqref{M-eq:bound}
+$u_\ell$, $u_r$	Unit roundoff of the screen inputs and of the reference
+$\sigma_r$	Smallest subnormal of the reference precision
+$\rho_q$, $\rho_x$	Norm bounds of the query and the columns
+$F$, $\alpha$	Accumulator bits below the leading addend bit, tensor-core sum factor
+$\gamma_d(u)$	$du/(1-du)$, the error factor of a length-$d$ FMA chain
+$n_T$, $T_t$	Number of reference tiles, tile $t$
+$L'_t$, $L_t$	Re-scored list of tile $t$, the list after slot anchoring
+$P$	Workers (GPUs) in a split

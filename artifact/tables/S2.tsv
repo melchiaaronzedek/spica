@@ -1,0 +1,5 @@
+Kernels	Count	Shuffles	Reports	Faults found
+FAISS block select and merge	28	42,216	0	168 of 168
+FAISS squared-L2 select	14	17,590	0	84 of 84
+Spica merge, both metrics	14	21,108	0	84 of 84
+All	56	80,914	0	336 of 336

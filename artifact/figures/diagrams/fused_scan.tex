@@ -1,0 +1,39 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.92]
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{ink2}{HTML}{4A4A4A}
+\definecolor{rule}{HTML}{333333}
+\definecolor{fillg}{HTML}{EDEDED}
+\definecolor{acc}{HTML}{2F6DB5}
+\definecolor{acct}{HTML}{D6E6F5}
+\definecolor{sec}{HTML}{B8322A}
+\definecolor{sect}{HTML}{F7D4D0}
+\definecolor{cgpu}{HTML}{D6E6F5}
+\definecolor{cmerge}{HTML}{FBE3B9}
+\definecolor{cok}{HTML}{D9EDD3}
+\definecolor{cbad}{HTML}{F7D4D0}
+\definecolor{cgrey}{HTML}{EDEDED}
+\tikzset{blk/.style={draw=rule, line width=0.7pt, rounded corners=2pt},
+         stepno/.style={circle, fill=ink, text=white, inner sep=0pt, minimum size=3.4mm, font=\bfseries\fontsize{6.5}{7}\selectfont}}
+\tikzset{every picture/.style={line width=0.5pt, font=\fontsize{8}{9.6}\selectfont, >={Stealth[length=4pt,width=3pt]}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west] at (0,0.84) {\textbf{(a) Product, then selection}};
+\node[anchor=west] at (0,-0.8800000000000001) {\textbf{(b) Fused scan}};
+\node[blk, fill=cgpu, minimum width=1.96cm, minimum height=0.86cm, align=center, inner sep=1pt] (a1) at (1.0,0) {Tensor cores\\[-1pt]\textcolor{ink2}{256 scores}};
+\node[blk, fill=cgrey, minimum width=1.86cm, minimum height=0.86cm, align=center, inner sep=1pt] (a2) at (4.55,0) {GPU memory\\[-1pt]\textcolor{ink2}{all scores}};
+\node[blk, fill=cmerge, minimum width=1.86cm, minimum height=0.86cm, align=center, inner sep=1pt] (a3) at (7.9,0) {Selection\\[-1pt]\textcolor{ink2}{reads all}};
+\node[blk, fill=cgpu, minimum width=1.96cm, minimum height=0.86cm, align=center, inner sep=1pt] (b1) at (1.0,-1.65) {Tensor cores\\[-1pt]\textcolor{ink2}{256 scores}};
+\node[blk, fill=cgpu, minimum width=1.86cm, minimum height=0.86cm, align=center, inner sep=1pt] (b2) at (4.55,-1.65) {Registers\\[-1pt]\textcolor{ink2}{keep the max}};
+\node[blk, fill=cgrey, minimum width=1.86cm, minimum height=0.86cm, align=center, inner sep=1pt] (b3) at (7.9,-1.65) {GPU memory\\[-1pt]\textcolor{ink2}{block maxima}};
+\draw[-{Stealth[length=6pt,width=9pt]}, sec, line width=4pt] (a1.east) -- node[above=2.5pt, text=ink] {512 bytes} (a2.west);
+\draw[-{Stealth[length=6pt,width=9pt]}, sec, line width=4pt] (a2.east) -- node[above=2.5pt, text=ink] {512 bytes} (a3.west);
+\draw[->, ink, line width=0.7pt] (b1.east) -- node[above, text=ink] {on chip} (b2.west);
+\draw[->, ink, line width=0.7pt] (b2.east) -- node[above=0.5pt, text=ink] {4 bytes} (b3.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.92]
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{ink2}{HTML}{4A4A4A}
+\definecolor{rule}{HTML}{333333}
+\definecolor{fillg}{HTML}{EDEDED}
+\definecolor{acc}{HTML}{2F6DB5}
+\definecolor{acct}{HTML}{D6E6F5}
+\definecolor{sec}{HTML}{B8322A}
+\definecolor{sect}{HTML}{F7D4D0}
+\definecolor{cgpu}{HTML}{D6E6F5}
+\definecolor{cmerge}{HTML}{FBE3B9}
+\definecolor{cok}{HTML}{D9EDD3}
+\definecolor{cbad}{HTML}{F7D4D0}
+\definecolor{cgrey}{HTML}{EDEDED}
+\tikzset{blk/.style={draw=rule, line width=0.7pt, rounded corners=2pt},
+         stepno/.style={circle, fill=ink, text=white, inner sep=0pt, minimum size=3.4mm, font=\bfseries\fontsize{6.5}{7}\selectfont}}
+\tikzset{every picture/.style={line width=0.5pt, font=\fontsize{8}{9.6}\selectfont, >={Stealth[length=4pt,width=3pt]}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=ink2, line width=0.5pt, rounded corners=3pt, dash pattern=on 2.5pt off 1.5pt, minimum width=7.56cm, minimum height=1.4cm] at (3.7,-0.05) {};
+\node[anchor=south, text=ink] at (3.7,0.68) {On a GPU, over its own tiles};
+\node[blk, fill=cgpu, minimum width=2.26cm, minimum height=0.92cm, align=center, inner sep=1pt] (scan) at (1.2,-0.05) {\textbf{Fused scan}\\[-1pt]\textcolor{ink2}{in fp16}};
+\node[blk, fill=cgpu, minimum width=2.26cm, minimum height=0.92cm, align=center, inner sep=1pt] (cut) at (3.7,-0.05) {\textbf{Certified cut}\\[-1pt]\textcolor{ink2}{keeps candidates}};
+\node[blk, fill=cgpu, minimum width=2.26cm, minimum height=0.92cm, align=center, inner sep=1pt] (res) at (6.2,-0.05) {\textbf{Re-score}\\[-1pt]\textcolor{ink2}{exact keys}};
+\draw[->, ink, line width=0.7pt] (scan) -- (cut);
+\draw[->, ink, line width=0.7pt] (cut) -- (res);
+\node[anchor=south, text=ink] at (12.23,1.33) {\textbf{Canonical order}};
+\node[anchor=north, text=ink] at (12.23,-1.33) {\textbf{Compatibility order}};
+\node[blk, fill=cmerge, minimum width=2.4cm, minimum height=0.92cm, align=center, inner sep=1pt] (cx) at (9.6,0.8) {\textbf{Exchange lists}\\[-1pt]\textcolor{ink2}{top $K$ of all rows}};
+\node[blk, fill=cmerge, minimum width=2.2cm, minimum height=0.92cm, align=center, inner sep=1pt] (cm) at (14.86,0.8) {\textbf{Owner merges}\\[-1pt]\textcolor{ink2}{by score, then id}};
+\node[blk, fill=cok, minimum width=1.8cm, minimum height=0.92cm, align=center, inner sep=1pt] (co) at (17.11,0.8) {\textbf{Output}\\[-1pt]\textcolor{ink2}{canonical}};
+\node[blk, fill=cmerge, minimum width=2.4cm, minimum height=0.92cm, align=center, inner sep=1pt] (bx) at (9.6,-0.8) {\textbf{Find tied rows}\\[-1pt]\textcolor{ink2}{$K{+}1$ best keys}};
+\node[blk, fill=cgpu, minimum width=2.2cm, minimum height=0.92cm, align=center, inner sep=1pt] (bl) at (12.28,-0.8) {\textbf{Rebuild lists}\\[-1pt]\textcolor{ink2}{tied rows only}};
+\node[blk, fill=cmerge, minimum width=2.2cm, minimum height=0.92cm, align=center, inner sep=1pt] (bm) at (14.86,-0.8) {\textbf{Owner merges}\\[-1pt]\textcolor{ink2}{in tile order}};
+\node[blk, fill=cok, minimum width=1.8cm, minimum height=0.92cm, align=center, inner sep=1pt] (bo) at (17.11,-0.8) {\textbf{Output}\\[-1pt]\textcolor{ink2}{FAISS's bytes}};
+\draw[->, ink, line width=0.7pt] (cx) -- (cm);
+\draw[->, ink, line width=0.7pt] (cm) -- (co);
+\draw[->, ink, line width=0.7pt] (bx) -- (bl);
+\draw[->, ink, line width=0.7pt] (bl) -- (bm);
+\draw[->, ink, line width=0.7pt] (bm) -- (bo);
+\draw[->, ink, line width=0.7pt] ([xshift=0.7cm]bx.north) -- (10.299999999999999,-0.02) -- node[fill=white, inner sep=1.5pt, text=ink] {rows without ties} (17.11,-0.02) -- (bo.north);
+\draw[ink, line width=0.7pt] (res.east) -- (8.0,-0.05);
+\draw[->, ink, line width=0.7pt] (8.0,-0.05) |- (cx.west);
+\draw[->, ink, line width=0.7pt] (8.0,-0.05) |- (bx.west);
+\end{tikzpicture}
+\end{document}

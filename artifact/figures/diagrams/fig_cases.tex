@@ -1,0 +1,51 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.92]
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{ink2}{HTML}{4A4A4A}
+\definecolor{rule}{HTML}{333333}
+\definecolor{fillg}{HTML}{EDEDED}
+\definecolor{acc}{HTML}{2F6DB5}
+\definecolor{acct}{HTML}{D6E6F5}
+\definecolor{sec}{HTML}{B8322A}
+\definecolor{sect}{HTML}{F7D4D0}
+\definecolor{cgpu}{HTML}{D6E6F5}
+\definecolor{cmerge}{HTML}{FBE3B9}
+\definecolor{cok}{HTML}{D9EDD3}
+\definecolor{cbad}{HTML}{F7D4D0}
+\definecolor{cgrey}{HTML}{EDEDED}
+\tikzset{blk/.style={draw=rule, line width=0.7pt, rounded corners=2pt},
+         stepno/.style={circle, fill=ink, text=white, inner sep=0pt, minimum size=3.4mm, font=\bfseries\fontsize{6.5}{7}\selectfont}}
+\tikzset{every picture/.style={line width=0.5pt, font=\fontsize{8}{9.6}\selectfont, >={Stealth[length=4pt,width=3pt]}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west] at (0,1.32) {\textbf{(a) DataComp 12.8M}};
+\node[anchor=west, text=ink2] at (0,0.93) {equal score, 0.3294};
+\node at (1.72,0.45) {\strut FAISS};
+\node at (3.62,0.45) {\strut PyTorch};
+\node[anchor=west, text=ink2] at (0,0) {rank 30};
+\node[blk, fill=cgpu, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (1.72,0) {7083395};
+\node[blk, fill=cmerge, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (3.62,0) {4985604};
+\node[anchor=west, text=ink2] at (0,-0.56) {rank 31};
+\node[blk, fill=cmerge, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (1.72,-0.56) {4985604};
+\node[blk, fill=cgpu, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (3.62,-0.56) {7083395};
+\draw[->, ink, line width=0.7pt] (2.3299999999999996,-0.0) -- (3.0100000000000002,-0.56);
+\draw[->, ink, line width=0.7pt] (2.3299999999999996,-0.56) -- (3.0100000000000002,-0.0);
+\node[anchor=west] at (4.62,1.32) {\textbf{(b) BIGANN 10M}};
+\node[anchor=west, text=ink2] at (4.62,0.93) {equal distance, 60420};
+\node at (6.34,0.45) {\strut Ground truth};
+\node at (8.24,0.45) {\strut FAISS};
+\node[anchor=west, text=ink2] at (4.62,0) {rank 2};
+\node[blk, fill=cgpu, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (6.34,0) {5734368};
+\node[blk, fill=cmerge, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (8.24,0) {4158310};
+\node[anchor=west, text=ink2] at (4.62,-0.56) {rank 3};
+\node[blk, fill=cmerge, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (6.34,-0.56) {4158310};
+\node[blk, fill=cgpu, minimum width=1.16cm, minimum height=0.42cm, inner sep=0pt] at (8.24,-0.56) {5734368};
+\draw[->, ink, line width=0.7pt] (6.95,-0.0) -- (7.63,-0.56);
+\draw[->, ink, line width=0.7pt] (6.95,-0.56) -- (7.63,-0.0);
+\end{tikzpicture}
+\end{document}

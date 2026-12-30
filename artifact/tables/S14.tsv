@@ -1,0 +1,12 @@
+Item	Scope
+Canonical	Any split under Theorem 2. The fp32 path covers IP and L2. Section S2.4 gives the input range for fp64 IP.
+Compatibility	Finite IP and integer L2 inputs, tile-preserving splits, one GPU type and software stack. Theorem 3 covers $K\ge2$. Section S2.1 proves the K=1 case for FAISS 1.8.0.
+Scale	Up to 1B vectors on 3×4 H200 GPUs.
+Recovery	Loss of up to three of four or four of eight GPUs of a node.
+Updates	Appends in canonical order on Deep 10M.
+GPU types	Canonical bytes on four GPUs of three generations.
+fp64 mode	Deep 10M and T2I 10M on one H200.
+Experiment	Timing per process or trial
+Main search	Host to host, one cold call, at least seven warm-up calls and seven timed calls.
+Precision	GPU-resident data, three warm-up calls and seven timed calls. We compare the last result byte for byte.
+Recovery	From worker termination to the merged answer. Three subsequent calls measure search after recovery.
