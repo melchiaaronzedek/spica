@@ -1,6 +1,20 @@
 # Reproducing the Spica study
 
-The quickest check uses the published measurements. A second route runs the search code on vectors you supply. Use the full Git checkout for both routes. The Python wheel contains the canonical library.
+Use the Zenodo archive to check the published measurements or follow [the checkout instructions](#1-check-the-measurements-on-a-cpu) to work with the current source. Both CPU checks run offline after download. Fresh GPU measurements require the input vectors.
+
+## Zenodo archive
+
+Download `Spica-TPDS-1.0.0.zip` from [Zenodo](https://doi.org/10.5281/zenodo.25794172) and extract it. On Linux with Python 3.10 or later, run these commands from the directory containing the extracted folder.
+
+```bash
+cd Spica-TPDS-1.0.0
+bash run --out results/quick
+cat results/quick/SUMMARY.md
+```
+
+The archive checks its own files and writes 16 CSVs and two charts. Its extra CSV, `startup.csv`, estimates how many calls recover the initial compilation and probe costs. The guide in `review/deep1b/` explains how to check the first 2,048 queries against saved FAISS digests. Choose a new output directory for each replay.
+
+The archive includes the code and measurements from [commit 7d59e0a](https://github.com/melchiaaronzedek/spica/commit/7d59e0ad3718b75d447e55c2b9a9a11922d543f3) under `spica/`. The commands below run from that subdirectory or from a Git checkout.
 
 ## 1. Check the measurements on a CPU
 

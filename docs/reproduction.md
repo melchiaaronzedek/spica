@@ -17,7 +17,7 @@ python3 artifact/plot.py reproduced/scaling.svg
 cmp docs/scaling.svg reproduced/scaling.svg
 ```
 
-The checksum command and `cmp` finish silently on success. The manifest lists tracked files other than itself. For a fixed citation, record the Git commit with `git rev-parse HEAD`.
+The checksum command and `cmp` finish silently on success. The manifest lists tracked files other than itself. Cite [Spica research artifact v1.0.0](https://doi.org/10.5281/zenodo.25794172) for the archived results. For a Git checkout, also record the revision with `git rev-parse HEAD`.
 
 The scalar example shows two exact products, 1 and 1 + 2⁻²⁶. The second wins before rounding. Both round to 1 in binary32, so identifier 0 wins in canonical order. The example also follows the single-neighbour reduction across four tied slots. The test suite enumerates 13,122 small selector cases and includes gaps and partial final steps at the actual warp width.
 

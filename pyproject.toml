@@ -23,6 +23,11 @@ classifiers = [
 ]
 dependencies = ["torch==2.6.0", "triton==3.2.0", "numpy>=1.26,<2.3"]
 
+[project.urls]
+Repository = "https://github.com/melchiaaronzedek/spica"
+"Research artifact" = "https://doi.org/10.5281/zenodo.25794172"
+Documentation = "https://github.com/melchiaaronzedek/spica/blob/main/docs/library.md"
+
 [project.scripts]
 spica-check = "spica.check:main"
 

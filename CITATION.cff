@@ -1,10 +1,33 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
-title: "Spica: exact top-K search on GPUs with a fixed output order"
+message: "Cite this software artifact separately from the article. Use the version DOI in this file."
+title: "Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed — Research Artifact"
 type: software
-version: 0.1.1
+doi: 10.5281/zenodo.25794172
+version: 1.0.0
+date-released: 2026-12-30
 license: MIT
-authors:
-  - given-names: Kukkala Melchi Aaron
-    family-names: Zedek
 repository-code: "https://github.com/melchiaaronzedek/spica"
+authors:
+  - family-names: Kukkala
+    given-names: Melchi Aaron Zedek
+    orcid: "https://orcid.org/0009-0008-5082-1452"
+    affiliation: "Centre for Development of Telematics (C-DOT), India"
+  - family-names: Das
+    given-names: Aritra
+    affiliation: "Centre for Development of Telematics (C-DOT), India"
+  - family-names: Das
+    given-names: Suvadeep
+    affiliation: "Centre for Development of Telematics (C-DOT), India"
+  - family-names: Kumar
+    given-names: Ajay
+    affiliation: "Centre for Development of Telematics (C-DOT), India"
+  - family-names: Dalela
+    given-names: Pankaj Kumar
+    affiliation: "Centre for Development of Telematics (C-DOT), India"
+keywords:
+  - exact nearest-neighbour search
+  - GPU computing
+  - tensor cores
+  - distributed systems
+  - floating-point reproducibility
+  - fault tolerance

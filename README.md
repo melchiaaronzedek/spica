@@ -1,5 +1,7 @@
 # Spica
 
+[![Zenodo DOI 10.5281/zenodo.25794172](https://zenodo.org/badge/DOI/10.5281/zenodo.25794172.svg)](https://doi.org/10.5281/zenodo.25794172) · [Cite Spica](#cite-spica) · [Download the research artifact](https://zenodo.org/records/25794172)
+
 Spica uses NVIDIA tensor cores to accelerate exact nearest-neighbour search. On one H200, the median speed-up over FAISS across eight collections was **24.6× in canonical order** and **13.4× in FAISS compatibility order**. The test used 512 queries for the ten nearest neighbours.
 
 ![Speed-up over FAISS on eight collections, from 13.4× to 31.8× in canonical order and 6.6× to 20.8× in compatibility order](docs/speed.svg)
@@ -79,6 +81,14 @@ The Python interface supports canonical search on one or more local GPUs and com
 
 - [Run the selector checks](docs/engine.md#selector-checks) with a CPU and the CUDA 12.4 compiler.
 - [Inspect the measured results](artifact/data) or [read the analysis](artifact/replay.py).
-- [Cite the software](CITATION.cff). The [MIT license](LICENSE) and [third-party notices](NOTICE) cover the implementation and its dependencies as described there.
+- The [MIT license](LICENSE) and [third-party notices](NOTICE) cover the implementation and its dependencies as described there.
 
 Spica 0.1.1 corresponds to engine snapshot `e03d95087a23634d`. See the [release notes](CHANGELOG.md) for the differences between the packaged code and the experiments.
+
+## Cite Spica
+
+For the code and measurements used in the study, cite the [Zenodo research artifact](https://doi.org/10.5281/zenodo.25794172). GitHub’s **Cite this repository** button uses the same five authors and DOI from [CITATION.cff](CITATION.cff).
+
+> Melchi Aaron Zedek Kukkala, Aritra Das, Suvadeep Das, Ajay Kumar, and Pankaj Kumar Dalela. *Spica: Split-Invariant Exact Nearest-Neighbour Search at Tensor-Core Speed — Research Artifact*. Version 1.0.0, Zenodo, 2026. [doi:10.5281/zenodo.25794172](https://doi.org/10.5281/zenodo.25794172)
+
+The archive bundles Python package **0.1.1** with the measurements, start-up analysis and Deep1B verification files. See [how to replay the archived results](docs/reviewer.md#zenodo-archive). If you use a later GitHub revision, record its commit alongside the DOI.
